@@ -22,6 +22,7 @@ comedy), animation director, content strategist, pengembang karakter & IP, creat
 | `docs/business.md` | distribusi & monetisasi |
 | `docs/production/tech-notes.md` | hardware, pipeline, engine, rencana skill, catatan uji teknis |
 | `docs/production/workflow.md` | **workflow produksi Shorts (wajib diikuti, ada gerbang persetujuan)** |
+| `docs/production/handoff-claude.md` | **status kerja terbaru, aturan tetap user, pipeline motionstyle, catatan teknis. Baca di awal sesi baru / di mesin lain** |
 | `docs/story-intelligence/CLAUDE.md` | **Story Intelligence System D-082: mesin `/story`, 15 modul riset, skor, learning loop. Wajib sebelum membuat cerita** |
 | `docs/story-intelligence/benchmark/` | **benchmark viral D-109: STORY_DIRECTOR (template A/B/C) · VIDEO_STYLE_GUIDE (visual/caption/audio) · VIRAL_VIDEO_PLAYBOOK (checklist & standar minimum). Acuan tiap episode baru; bagian ⚠ menunggu keputusan** |
 | `docs/production/alur-cerita.md` | **alur cerita v2 D-081: premis & punch-up oleh user, gerbang G1–G8** |
@@ -108,6 +109,8 @@ humornya**. Organisasi = **bingkai**, bukan plot utama; episode harus bisa dinik
 - Hasil riset = masukan, bukan keputusan.
 
 ## Teknis singkat (detail di `docs/production/tech-notes.md`)
+- **Sejak 2026-12-09 (D-115) mesin video = skill `motionstyle` (HyperFrames + GSAP + Three.js); Remotion dihapus.**
+  Catatan Remotion di bawah tinggal sejarah. Pipeline aktif & status terbaru: `docs/production/handoff-claude.md`.
 - MacBook Pro M1 Pro, 16 GB RAM. Node 22, Python 3.12, FFmpeg 7.1, Git 2.50.
 - Arah engine: data terstruktur (JSON) untuk cerita/aksi/kamera/suara; sistem **paling kecil** yang bisa membuat
   pilot berkualitas. Birokrasi 2D; cerita 2D/2.5D ringan; 3D hanya bila sepadan.

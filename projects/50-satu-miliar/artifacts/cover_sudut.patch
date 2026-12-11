@@ -1,0 +1,53 @@
+# Sudut kamera khusus cover Ep 50 (2026-12-11). Terapkan ke SALINAN folder video/, jangan ke aslinya:
+#   cp -R video /tmp/ep50cover && cd /tmp/ep50cover && patch -p1 < <repo>/projects/50-satu-miliar/artifacts/cover_sudut.patch
+# lalu: npx --yes hyperframes@0.8.203 snapshot --at 49.6 --no-end -o s . ; python3 <repo>/projects/50-satu-miliar/artifacts/cover.py s/frame-00-at-49.6s.png out.png utama
+# Varian ab: snapshot --at 57.4 (A13 tanpaTeks), lalu cover.py ... ab
+--- a/gaya/60-satu-miliar.js
++++ b/gaya/60-satu-miliar.js
+@@ -260,7 +260,7 @@
+     // 12 · "Tanganmu sudah di gagang pintu. Gelangnya mulai berkedip merah."
+     [
+       { k0: 0, eye: [[-0.4, 1.46, -1.68], [-0.38, 1.42, -1.74]], tgt: [[-0.17, 1.0, -2.13], [-0.17, 1.0, -2.13]], fov: [56, 48], pov: { hide: 1 }, gagang: 1, kaki: 1, hud: { hari: 3 } },
+-      { k0: kKata(a(11), 5, 0.5), eye: [[-0.3, 1.6, -1.6], [-0.3, 1.6, -1.6]], yp: [[-0.08, -1.22], [-0.08, -1.28]], fov: [60, 52], roll: 0.07, pov: { kaki: "berdiri", tangan: 0, eye: [-0.3, 1.6, -1.6], yaw: -0.08 }, led: "merah", kaki: 1, hud: { hari: 3 } },
++      { k0: kKata(a(11), 5, 0.5), eye: [[-0.3, 1.6, -1.55], [-0.3, 1.6, -1.55]], yp: [[0.0, -1.06], [-0.08, -1.22]], fov: [90, 84], roll: 0.04, gagang: 1, pov: { kaki: "berdiri", tangan: 0, eye: [-0.3, 1.6, -1.6], yaw: -0.08 }, led: "merah", kaki: 1 },
+     ],
+     // 13 · "Empat hari lagi, satu miliar itu punyamu."
+     [
+@@ -418,11 +418,11 @@
+       TG.hand.position.copy(tangan0);
+       TG.hand.quaternion.copy(KD.handQuat(jari, telapak));
+       KD.poseHand(TG.hand, [1.05, 1.1, 1.1, 1.05], 0.15, 0.6);
+-      const siku = tangan0.clone().add(new THREE.Vector3(0.12, -0.05, 0.32));
++      const siku = new THREE.Vector3(-0.08, 1.3, -1.52);
+       const d = siku.clone().sub(tangan0);
+       TG.lengan.position.copy(tangan0).addScaledVector(d, 0.5);
+       TG.lengan.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.clone().normalize());
+-      TG.lengan.scale.set(1, d.length(), 1);
++      TG.lengan.scale.set(0.78, d.length(), 0.78);
+     }
+     // layar HP
+     const sua = SUASANA[ai] || SUASANA[0];
+--- a/naskah.js
++++ b/naskah.js
+@@ -15,8 +15,8 @@
+     {"teks":"\"Nak! *Ayahmu jatuh* di kamar mandi. Ibu nggak kuat ngangkat!\"","dur":5.234,"label":"IBU","warnaLabel":"#e79abb","bahaya":true,"waktu":[0.15,0.59,1.29,1.84,2.029,2.61,3.51,3.74,4.11,4.47]},
+     {"teks":"Kamu intip. Itu *benar ibumu*. Tanpa sandal, gemetar.","dur":4.884,"waktu":[0.15,0.366,0.821,1.266,1.756,2.6,2.936,3.754]},
+     {"teks":"\"Ibu tahu soal uangnya, Nak. Tapi Ayah *nggak bisa bangun*.\"","dur":6.071,"label":"IBU","warnaLabel":"#e79abb","bahaya":true,"waktu":[0.15,0.706,1.281,1.911,2.881,3.471,3.753,4.171,4.641,5.051]},
+-    {"teks":"Tanganmu sudah di gagang pintu. Gelangnya mulai *berkedip merah*.","dur":4.214,"bahaya":true,"waktu":[0.15,0.525,0.865,1.041,1.395,1.854,2.635,2.995,3.565]},
++    {"tanpaTeks":true,"teks":"Tanganmu sudah di gagang pintu. Gelangnya mulai *berkedip merah*.","dur":4.214,"bahaya":true,"waktu":[0.15,0.525,0.865,1.041,1.395,1.854,2.635,2.995,3.565]},
+     {"teks":"Empat hari lagi, *satu miliar* itu punyamu.","dur":3.465,"waktu":[0.15,0.411,0.831,1.281,1.631,2.151,2.801]},
+-    {"teks":"Kamu *keluar*, atau *tetap di dalam*?","ketukan":[2.45,2.73,3.01],"dur":3.68,"capY":1340,"ukuran":78,"waktu":[0.15,0.306,0.766,1.202,1.456,1.606]},
++    {"tanpaTeks":true,"teks":"Kamu *keluar*, atau *tetap di dalam*?","ketukan":[2.45,2.73,3.01],"dur":3.68,"capY":1340,"ukuran":78,"waktu":[0.15,0.306,0.766,1.202,1.456,1.606]},
+   ],
+ };
+--- a/index.html
++++ b/index.html
+@@ -49,7 +49,7 @@
+   <body>
+     <div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-start="0" data-duration="58.568">
+       <canvas id="gl" width="1080" height="1920" style="position:absolute;inset:0;z-index:5;display:none"></canvas>
+-      <audio id="vo" class="clip" src="assets/mix.wav" data-start="0" data-duration="58.568" data-track-index="2" data-volume="1"></audio>
++      
+     </div>
+     <script src="naskah.js"></script>
+     <script>
