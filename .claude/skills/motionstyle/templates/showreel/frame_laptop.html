@@ -1,0 +1,59 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      html, body { margin: 0; background: #030304; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #030304; font-family: Inter, sans-serif; }
+      .a { position: absolute; }
+      /* foto laptop layar hijau (dari pengguna, bukan gambar AI), layar hijau diganti isi tutorial lewat homografi */
+      #cam { left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 541px 950px; }
+      #bg { left: 0; top: 0; width: 1080px; height: 1920px; }
+      #scr { left: 0; top: 0; width: 1600px; height: 1000px; transform-origin: 0 0; }
+      .glare { left: 0; top: 0; width: 1600px; height: 1000px; transform-origin: 0 0; pointer-events: none;
+        background: linear-gradient(115deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.02) 35%, rgba(255, 255, 255, 0) 55%); }
+      #spill { left: 140px; top: 1150px; width: 800px; height: 300px; border-radius: 50%; pointer-events: none;
+        background: radial-gradient(closest-side, rgba(215, 225, 255, 0.22), rgba(215, 225, 255, 0)); mix-blend-mode: screen; }
+      #vig { left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none; background: radial-gradient(75% 60% at 50% 50%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55)); }
+      .cap { left: 60px; width: 960px; top: 360px; text-align: center; color: #fff; font: 600 50px/1.25 Inter; letter-spacing: -0.5px; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6); z-index: 5; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="90.5" data-width="1080" data-height="1920">
+      <div id="cam" class="a">
+        <img id="bg" class="a" src="assets/bg/laptop.png" alt="" />
+        <video id="scr" class="a clip" src="assets/screen.mp4" data-start="0" data-duration="90.5" data-track-index="1" muted playsinline></video>
+        <div id="gl" class="a glare"></div>
+        <div id="spill" class="a"></div>
+      </div>
+      <div id="vig" class="a"></div>
+      <div id="capA" class="a cap clip" data-start="0" data-duration="10.87" data-track-index="2">Claude gw lebih jago<br />Claude lo mana bisa 😮‍💨</div>
+      <div id="capB" class="a cap clip" data-start="10.87" data-duration="79.63" data-track-index="3">6 langkah lengkap, simpan dulu 📌</div>
+    </div>
+    <script>
+      const q = (s) => document.querySelector(s);
+      // homografi: persegi 1600x1000 -> 4 sudut layar hijau (artifacts/screen.json), diperlebar 3px menutup tepi hijau
+      const SCR = [[208, 735], [874, 734], [871, 1166], [211, 1167]];
+      const grow = (Q, g) => { const cx = Q.reduce((s, p) => s + p[0], 0) / 4, cy = Q.reduce((s, p) => s + p[1], 0) / 4;
+        return Q.map(([x, y]) => [x + Math.sign(x - cx) * g, y + Math.sign(y - cy) * g]); };
+      const solve = (A, b) => { const n = b.length; for (let i = 0; i < n; i++) { let m = i; for (let k = i + 1; k < n; k++) if (Math.abs(A[k][i]) > Math.abs(A[m][i])) m = k;
+          [A[i], A[m]] = [A[m], A[i]]; [b[i], b[m]] = [b[m], b[i]];
+          for (let k = i + 1; k < n; k++) { const f = A[k][i] / A[i][i]; for (let j = i; j < n; j++) A[k][j] -= f * A[i][j]; b[k] -= f * b[i]; } }
+        const x = new Array(n); for (let i = n - 1; i >= 0; i--) { let s = b[i]; for (let j = i + 1; j < n; j++) s -= A[i][j] * x[j]; x[i] = s / A[i][i]; } return x; };
+      const pin = (sel, w, h, Q) => { const S = [[0, 0], [w, 0], [w, h], [0, h]], A = [], b = [];
+        S.forEach(([x, y], i) => { const [u, v] = Q[i]; A.push([x, y, 1, 0, 0, 0, -u * x, -u * y]); b.push(u); A.push([0, 0, 0, x, y, 1, -v * x, -v * y]); b.push(v); });
+        const [a, bb, c, d, e, f, g, hh] = solve(A, b);
+        q(sel).style.transform = `matrix3d(${a},${d},0,${g},${bb},${e},0,${hh},0,0,1,0,${c},${f},0,1)`; };
+      const MQ = grow(SCR, 3); pin("#scr", 1600, 1000, MQ); pin("#gl", 1600, 1000, MQ);
+
+      const tl = gsap.timeline({ paused: true });
+      // kamera HP: condong mendekat di awal, lalu goyang tangan halus (deterministik)
+      tl.fromTo("#cam", { scale: 1.22, y: 30 }, { scale: 1.42, y: -40, duration: 1.6, ease: "power2.inOut" }, 0);
+      tl.to("#cam", { x: 7, rotation: 0.35, duration: 2.3, ease: "sine.inOut", yoyo: true, repeat: 46 }, 1.6);
+      tl.to("#cam", { y: -48, duration: 3.1, ease: "sine.inOut", yoyo: true, repeat: 34 }, 1.6);
+      tl.fromTo(["#capA", "#capB"], { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.2);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

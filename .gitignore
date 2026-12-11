@@ -1,0 +1,19 @@
+node_modules
+out
+.DS_Store
+episodes/voices.json
+.env
+.env.*
+references/
+
+# Materi referensi pribadi dari channel lain (video + frame): jangan pernah diunggah
+assets/brand/reference/*
+!assets/brand/reference/.gitkeep
+
+# Media hasil produksi (VO, mix, render, log): besar, disimpan lokal saja
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.m4a
+*.log

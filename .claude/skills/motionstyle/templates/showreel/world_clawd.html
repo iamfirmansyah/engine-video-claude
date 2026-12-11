@@ -1,0 +1,698 @@
+<template>
+  <style>
+    @font-face { font-family: "Fraunces"; src: url("assets/fonts/fri.woff2") format("woff2"); font-weight: 100 900; font-style: italic; }
+    #root { position: absolute; inset: 0; overflow: hidden; color: #1b1d24; font-family: Inter, sans-serif;
+      background: radial-gradient(70% 60% at 30% 20%, #f6f1e8, #ebe3d6 70%, #e2d8c8); }
+    .a { position: absolute; }
+    /* gaya stiker: garis tinta tebal + bayangan keras */
+    .stk { background: #fff; border: 4px solid #1b1d24; border-radius: 22px; box-shadow: 9px 9px 0 #1b1d24; box-sizing: border-box; overflow: hidden; }
+    .drk { background: #1c1d23; color: #e9ecf5; }
+    .org { color: #ff5a1f; }
+    .ser { font-family: "Fraunces", serif; font-style: italic; font-weight: 500; }
+    .w { display: inline-block; opacity: 0; margin-right: 0.22em; }
+    .hd { left: 70px; top: 40px; width: 1180px; font: 800 70px/1.06 Inter; letter-spacing: -2px; z-index: 30; }
+    .hd .ser { color: #ff5a1f; font-size: 1.12em; letter-spacing: -1px; }
+    .chip { right: 60px; top: 56px; height: 52px; padding: 0 22px; border-radius: 26px; background: #1b1d24; color: #f6f1e8; font: 700 22px/52px "IBM Plex Mono"; letter-spacing: 1px; white-space: nowrap; z-index: 30; }
+    .chip b { color: #ff8a5c; }
+    .phn { width: 280px; height: 560px; border-radius: 44px; background: #1b1d24; padding: 12px; box-sizing: border-box; box-shadow: 10px 10px 0 rgba(27,29,36,.9); }
+    .phn .sc { position: relative; width: 256px; height: 536px; border-radius: 34px; overflow: hidden; background: #000; }
+    .phn video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .lock { position: absolute; inset: 0; background: #0d0e12; opacity: 0; display: flex; align-items: center; justify-content: center; }
+    .row { position: absolute; left: 34px; width: 560px; height: 74px; border-top: 3px dashed #d9d1c3; font: 800 32px/74px Inter; letter-spacing: -0.5px; }
+    .row b { display: inline-block; width: 60px; height: 42px; margin-right: 20px; border-radius: 10px; border: 3px solid #1b1d24; font: 700 22px/36px "IBM Plex Mono"; text-align: center; vertical-align: middle; box-sizing: border-box; }
+    .big { font: 900 300px/0.8 Inter; letter-spacing: -16px; color: #ff5a1f; -webkit-text-stroke: 6px #1b1d24; paint-order: stroke fill; text-shadow: 10px 10px 0 #1b1d24; }
+    .stamp { border: 6px solid #ff5a1f; color: #ff5a1f; border-radius: 14px; padding: 0 22px; font: 900 54px/80px Inter; letter-spacing: -1px; white-space: nowrap; background: rgba(255,255,255,.6); }
+    .note { font-family: "Fraunces", serif; font-style: italic; color: #ff5a1f; font-size: 64px; white-space: nowrap; }
+    .bar { position: absolute; left: 0; top: 0; right: 0; height: 60px; background: #f1ebe0; border-bottom: 4px solid #1b1d24; }
+    .dt { position: absolute; top: 20px; width: 18px; height: 18px; border-radius: 50%; border: 3px solid #1b1d24; }
+    .btn { position: absolute; height: 52px; padding: 0 20px; border-radius: 14px; border: 3px solid #4a4c58; background: #2c2d35; color: #c8cde0; font: 800 26px/46px Inter; white-space: nowrap; box-sizing: border-box; }
+    .cur { width: 60px; height: 60px; z-index: 20; }
+    .tool { width: 420px; height: 560px; perspective: 1400px; }
+    .tool .fr, .tool .bk { position: absolute; inset: 0; border-radius: 26px; backface-visibility: hidden; border: 5px solid #1b1d24; box-sizing: border-box; box-shadow: 10px 10px 0 #1b1d24; }
+    .tool .bk { background: repeating-linear-gradient(45deg, #f6f1e8 0 18px, #ece4d6 18px 36px); color: #c9bda9; font: 900 220px/550px Inter; text-align: center; }
+    .tool .fr { background: #fff; transform: rotateY(180deg); }
+    .tool .ic { position: absolute; left: 36px; top: 40px; width: 130px; height: 130px; border-radius: 32px; border: 5px solid #1b1d24; color: #fff; font: 900 50px/120px Inter; text-align: center; box-sizing: border-box; }
+    .tool .nm { position: absolute; left: 36px; top: 210px; font: 900 56px/1 Inter; letter-spacing: -2.5px; }
+    .tool .ds { position: absolute; left: 36px; top: 290px; width: 340px; font: 700 36px/1.25 Inter; color: #5b5348; }
+    .tool .fg { position: absolute; left: 36px; bottom: 36px; height: 54px; padding: 0 22px; border-radius: 27px; border: 4px solid #1b1d24; background: #c9f2d8; font: 900 26px/46px Inter; box-sizing: border-box; }
+    .shot { position: absolute; width: 300px; height: 533px; border-radius: 22px; border: 5px solid #1b1d24; box-shadow: 9px 9px 0 #1b1d24; overflow: hidden; box-sizing: border-box; background: #000; }
+    .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .shot .lb { position: absolute; left: 12px; top: 12px; width: 44px; height: 44px; border-radius: 50%; background: #fff; border: 4px solid #1b1d24; font: 900 22px/36px Inter; text-align: center; box-sizing: border-box; }
+    .shot .ok { position: absolute; right: 12px; top: 12px; width: 52px; height: 52px; border-radius: 50%; background: #1fa35b; border: 4px solid #1b1d24; color: #fff; font: 900 28px/44px Inter; text-align: center; opacity: 0; box-sizing: border-box; }
+    .face { position: absolute; inset: 0; backface-visibility: hidden; border: 6px solid #1b1d24; box-sizing: border-box; background-size: cover; background-position: center; }
+    .grain { inset: 0; pointer-events: none; opacity: 0.07; z-index: 40; mix-blend-mode: multiply; }
+  </style>
+  <div id="root" data-composition-id="tut" data-width="1600" data-height="1000">
+
+  <!-- DUNIA: semua objek ditaruh dari awal, kamera geser antar stasiun -->
+  <div id="camr" class="a" style="left:0;top:0;width:1600px;height:1000px;transform-origin:900px 580px">
+  <div id="wld" class="a" style="left:0;top:0;width:17000px;height:5200px;transform-origin:0 0">
+    <div id="bursts" class="a" style="left:0;top:0;width:17000px;height:5200px;pointer-events:none"></div>
+    <svg class="a" style="left:0;top:0;width:17000px;height:5200px;overflow:visible" viewBox="0 0 17000 5200">
+      <path id="trail" d="M800 900 C 1500 1100, 1900 300, 2650 560 S 3900 700, 4420 560 S 4500 1300, 4560 1520 S 5600 1700, 6450 1500 S 7600 1300, 8300 1480 S 9400 1700, 10970 1500 L 10970 2100 C 10970 2400, 10700 2500, 10650 2700 L 10750 3200 S 12800 3600, 13700 3150 L 13730 4400 S 14800 4700, 15900 4230" fill="none" stroke="#c9bda9" stroke-width="10" stroke-dasharray="4 30" stroke-linecap="round"/>
+      <path id="trail2" d="M800 900 C 1500 1100, 1900 300, 2650 560 S 3900 700, 4420 560 S 4500 1300, 4560 1520 S 5600 1700, 6450 1500 S 7600 1300, 8300 1480 S 9400 1700, 10970 1500 L 10970 2100 C 10970 2400, 10700 2500, 10650 2700 L 10750 3200 S 12800 3600, 13700 3150 L 13730 4400 S 14800 4700, 15900 4230" fill="none" stroke="#ff5a1f" stroke-width="60" stroke-linecap="round" opacity="0"/>
+    </svg>
+
+    <!-- A: tiga HP memutar video zombie (dibuat dengan kode) -->
+    <div id="stA" class="a" style="left:300px;top:260px;width:1000px;height:700px">
+      <div id="pA" class="a phn" style="left:40px;top:80px;transform:rotate(-7deg)"><div class="sc"><video id="vz1" class="clip" src="assets/zclip/z1.mp4" data-start="0" data-duration="7.6" data-track-index="1" muted playsinline></video><div class="lock"><span class="lk" style="font-size:90px;display:inline-block">🔒</span></div></div></div>
+      <div id="pB" class="a phn" style="left:360px;top:20px"><div class="sc"><video id="vz2" class="clip" src="assets/zclip/z2.mp4" data-start="0" data-duration="7.6" data-track-index="2" muted playsinline></video><div class="lock"><span class="lk" style="font-size:90px;display:inline-block">🔒</span></div></div></div>
+      <div id="pC" class="a phn" style="left:680px;top:80px;transform:rotate(7deg)"><div class="sc"><video id="vz3" class="clip" src="assets/zclip/z3.mp4" data-start="0" data-duration="7.6" data-track-index="3" muted playsinline></video><div class="lock"><span class="lk" style="font-size:90px;display:inline-block">🔒</span></div></div></div>
+    </div>
+
+    <!-- C: kartu setup 6 langkah -->
+    <div id="stC" class="a" style="left:2000px;top:180px;width:1500px;height:800px">
+      <div id="six" class="a big" style="left:40px;top:120px">6</div>
+      <div id="six2" class="a ser" style="left:60px;top:400px;font-size:96px">langkah</div>
+      <div id="card" class="a stk" style="left:520px;top:20px;width:640px;height:700px;transform:rotate(3deg)">
+        <div class="a" style="left:0;top:0;width:640px;height:14px;background:repeating-linear-gradient(90deg,#ff5a1f 0 40px,#1b1d24 40px 80px)"></div>
+        <div class="a" style="left:34px;top:46px;font:900 44px/1 Inter;letter-spacing:-1.5px">KARTU SETUP</div>
+        <div class="a" style="left:34px;top:100px;font:600 20px/1 'IBM Plex Mono';color:#8a8172">bikin video pakai Claude · gratis</div>
+        <div id="rows" class="a" style="left:0;top:150px;width:640px;height:460px"></div>
+        <div class="a" style="left:34px;top:620px;width:300px;height:44px;background:repeating-linear-gradient(90deg,#1b1d24 0 3px,transparent 3px 7px,#1b1d24 7px 8px,transparent 8px 13px)"></div>
+      </div>
+      <div id="stp6" class="a stamp" style="left:1000px;top:560px;transform:rotate(-10deg);opacity:0">6 LANGKAH</div>
+      <div class="a" style="left:40px;top:640px;width:420px;height:80px">
+        <div class="a" style="left:10px;top:36px;width:400px;height:6px;border-radius:3px;background:#cfc4b2"></div>
+        <div id="dotf" class="a" style="left:10px;top:36px;width:400px;height:6px;border-radius:3px;background:#ff5a1f;transform-origin:0 50%;transform:scaleX(0)"></div>
+        <div class="a" style="left:0;top:66px;font:700 20px/1 'IBM Plex Mono'">NOL</div>
+        <div id="dotE" class="a" style="left:240px;top:66px;font:700 20px/1 'IBM Plex Mono';color:#ff5a1f;opacity:0">VIDEO PERTAMA</div>
+      </div>
+    </div>
+
+    <!-- D: langkah 1, download Claude Desktop -->
+    <div id="stD" class="a" style="left:3700px;top:200px;width:1500px;height:800px">
+      <div id="n01" class="a big" style="left:20px;top:150px;font-size:260px">01</div>
+      <div id="dlw" class="a stk" style="left:470px;top:60px;width:820px;height:520px">
+        <div class="bar"></div><div class="dt" style="left:22px;background:#ff5f57"></div><div class="dt" style="left:50px;background:#febc2e"></div><div class="dt" style="left:78px;background:#28c840"></div>
+        <div class="a" style="left:120px;top:14px;font:800 24px/32px Inter;color:#8a8172">Unduhan</div>
+        <div class="a" style="left:50px;top:110px;width:140px;height:140px;border-radius:34px;background:#fff1e8;border:4px solid #1b1d24;display:flex;align-items:center;justify-content:center">
+          <svg id="spk" viewBox="-50 -50 100 100" width="96" height="96"><g fill="#ff5a1f" stroke="#1b1d24" stroke-width="3"><rect x="-6" y="-46" width="12" height="40" rx="6"/><rect x="-6" y="-46" width="12" height="40" rx="6" transform="rotate(45)"/><rect x="-6" y="-46" width="12" height="40" rx="6" transform="rotate(90)"/><rect x="-6" y="-46" width="12" height="40" rx="6" transform="rotate(135)"/><rect x="-6" y="-46" width="12" height="40" rx="6" transform="rotate(180)"/><rect x="-6" y="-46" width="12" height="40" rx="6" transform="rotate(225)"/><rect x="-6" y="-46" width="12" height="40" rx="6" transform="rotate(270)"/><rect x="-6" y="-46" width="12" height="40" rx="6" transform="rotate(315)"/></g></svg></div>
+        <div class="a" style="left:225px;top:122px;font:900 54px/1 Inter;letter-spacing:-2px">Claude Desktop</div>
+        <div class="a" style="left:225px;top:192px;font:700 28px/1 Inter;color:#8a8172">Windows · macOS</div>
+        <div class="a" style="left:50px;top:320px;width:720px;height:34px;border-radius:17px;border:4px solid #1b1d24;background:#f1ebe0;box-sizing:border-box;overflow:hidden">
+          <div id="pbar" style="width:100%;height:100%;background:repeating-linear-gradient(-45deg,#ff5a1f 0 18px,#ff7a45 18px 36px);transform-origin:0 50%;transform:scaleX(0)"></div></div>
+        <div id="pct" class="a" style="left:50px;top:380px;font:900 64px/1 Inter;letter-spacing:-2px;color:#ff5a1f">0%</div>
+        <div id="okD" class="a" style="left:500px;top:380px;height:66px;padding:0 26px;border-radius:33px;background:#1fa35b;border:4px solid #1b1d24;color:#fff;font:900 30px/58px Inter;opacity:0;white-space:nowrap">✓ terpasang</div>
+      </div>
+      <svg id="arrD" class="a" viewBox="0 0 100 120" style="left:1330px;top:120px;width:110px;height:130px"><path d="M50 6 L50 86 M20 58 L50 90 L80 58" stroke="#1b1d24" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M14 112 L86 112" stroke="#1b1d24" stroke-width="12" stroke-linecap="round"/></svg>
+    </div>
+    <div id="stD2" class="a" style="left:3900px;top:1180px;width:1400px;height:800px">
+      <div id="brw" class="a stk" style="left:120px;top:40px;width:960px;height:560px;transform:rotate(-2deg)">
+        <div class="bar" style="height:64px"></div>
+        <div class="a" style="left:140px;top:12px;width:560px;height:40px;border-radius:20px;border:3px solid #1b1d24;background:#fff;font:700 22px/34px Inter;padding-left:22px;box-sizing:border-box;color:#5b5348">claude.ai</div>
+        <div class="a ser" style="left:0;width:960px;top:200px;text-align:center;font-size:62px">Selamat malam</div>
+        <div class="a" style="left:180px;top:320px;width:600px;height:100px;border-radius:22px;border:4px solid #1b1d24"></div>
+        <svg class="a" viewBox="0 0 960 560" style="left:0;top:0;width:960px;height:560px"><path id="x1" d="M170 110 L790 470" stroke="#ef3b2c" stroke-width="30" stroke-linecap="round" fill="none"/><path id="x2" d="M790 110 L170 470" stroke="#ef3b2c" stroke-width="30" stroke-linecap="round" fill="none"/></svg>
+      </div>
+      <div id="nt1" class="a note" style="left:760px;top:610px;opacity:0;transform:rotate(-6deg)">bukan di browser!</div>
+      <svg class="a" viewBox="0 0 200 160" style="left:900px;top:440px;width:200px;height:160px;overflow:visible"><path id="nArr" d="M150 140 C 110 120, 80 90, 40 30 M40 30 L44 70 M40 30 L76 46" stroke="#ff5a1f" stroke-width="8" stroke-linecap="round" fill="none"/></svg>
+    </div>
+
+    <!-- E: langkah 2, satu folder -->
+    <div id="stE" class="a" style="left:5600px;top:1100px;width:1500px;height:800px">
+      <div id="n02" class="a big" style="left:0;top:180px;font-size:260px">02</div>
+      <div id="fnd" class="a stk" style="left:440px;top:60px;width:980px;height:620px">
+        <div class="bar"></div><div class="dt" style="left:22px;background:#ff5f57"></div><div class="dt" style="left:50px;background:#febc2e"></div><div class="dt" style="left:78px;background:#28c840"></div>
+        <div id="path4" class="a" style="left:120px;top:14px;font:800 26px/32px Inter;color:#8a8172">Dokumen</div>
+        <div class="a" style="left:0;top:60px;width:230px;height:560px;background:#f6f1e8;border-right:4px solid #1b1d24"></div>
+        <div class="a" style="left:30px;top:100px;font:700 28px/54px Inter;color:#8a8172">Desktop<br>Dokumen<br>Unduhan</div>
+        <div id="fd4" class="a" style="left:450px;top:150px;width:300px;text-align:center;opacity:0">
+          <svg viewBox="0 0 200 150" width="240" height="180" style="overflow:visible"><path d="M10 30 Q10 14 26 14 L80 14 L96 32 L176 32 Q190 32 190 46 L190 130 Q190 144 176 144 L24 144 Q10 144 10 130 Z" fill="#3d6bff" stroke="#1b1d24" stroke-width="7"/><path d="M10 54 L190 54 L190 130 Q190 144 176 144 L24 144 Q10 144 10 130 Z" fill="#6f95ff" stroke="#1b1d24" stroke-width="7"/></svg>
+          <div style="font:900 38px/1.3 Inter;margin-top:6px"><span id="fn4" style="display:inline-block;overflow:hidden;vertical-align:top;white-space:pre;width:0">video-ku</span></div>
+        </div>
+        <div id="files4" class="a" style="left:290px;top:110px;width:640px;opacity:0"></div>
+      </div>
+    </div>
+
+    <!-- F: langkah 3, Claude Code: chat baru, Local, folder, Opus 5.5 -->
+    <div id="stF" class="a" style="left:7400px;top:1050px;width:1700px;height:800px">
+      <div id="n03" class="a big" style="left:0;top:200px;font-size:260px">03</div>
+      <div id="app" class="a stk drk" style="left:420px;top:0;width:1240px;height:760px">
+        <div class="a" style="left:0;top:0;width:1240px;height:60px;background:#26272e;border-bottom:4px solid #1b1d24"></div>
+        <div class="dt" style="left:22px;background:#ff5f57"></div><div class="dt" style="left:50px;background:#febc2e"></div><div class="dt" style="left:78px;background:#28c840"></div>
+        <div class="a" style="left:0;top:60px;width:280px;height:700px;background:#17181d"></div>
+        <div id="nb" class="btn" style="left:24px;top:84px;width:232px;height:60px;line-height:54px;color:#e9ecf5">+ Chat baru</div>
+        <div class="a" style="left:28px;top:176px;color:#6b7185;font:600 24px/48px Inter">Terbaru<br>zombie ep 2<br>promo toko</div>
+        <div class="a ser" style="left:280px;width:960px;top:150px;text-align:center;color:#e9ecf5;font-size:64px">Mau bikin apa?</div>
+        <div id="log" class="a" style="left:360px;top:260px;width:800px;color:#c8cde0;font:500 28px/52px 'IBM Plex Mono';opacity:0">
+          <div class="lg">● Membuka <span style="color:#7aa3ff">video-ku</span>…</div>
+          <div class="lg"><span style="color:#3ddc84">✓</span> baca file</div>
+          <div class="lg"><span style="color:#3ddc84">✓</span> tulis file</div>
+        </div>
+        <div class="a" style="left:330px;top:520px;width:870px;height:190px;border-radius:26px;background:#26272e;border:4px solid #4a4c58;box-sizing:border-box">
+          <div class="a" style="left:28px;top:26px;color:#6b7185;font:500 30px Inter">Ketik perintah…</div>
+          <div id="lc" class="btn" style="left:24px;top:110px">☁ Cloud ⌄</div>
+          <div id="fo" class="btn" style="left:220px;top:110px">📁 Pilih folder</div>
+          <div id="md" class="btn" style="left:560px;top:110px"><span id="mdt">Sonnet 5.5</span> ⌄</div>
+          <div class="a" style="left:780px;top:104px;width:60px;height:60px;border-radius:50%;background:#ff5a1f;border:4px solid #1b1d24;color:#fff;font:900 30px/52px Inter;text-align:center;box-sizing:border-box">↑</div>
+        </div>
+        <div id="dd" class="a stk" style="left:350px;top:400px;width:280px;height:130px;background:#2c2d35;opacity:0">
+          <div class="a" style="left:20px;top:14px;color:#9aa0b4;font:700 26px/48px Inter">☁ Cloud</div>
+          <div id="lo" class="a" style="left:8px;top:64px;width:256px;height:50px;border-radius:12px;color:#e9ecf5;font:800 26px/50px Inter;padding-left:12px;box-sizing:border-box">💻 Local</div>
+        </div>
+        <div id="dg" class="a stk" style="left:420px;top:140px;width:540px;height:350px;background:#2c2d35;opacity:0">
+          <div class="a" style="left:24px;top:22px;color:#e9ecf5;font:800 30px/1 Inter">Pilih folder</div>
+          <div class="a" style="left:24px;top:76px;color:#9aa0b4;font:600 26px/52px Inter">📁 Dokumen<br>📁 Unduhan</div>
+          <div id="vk" class="a" style="left:12px;top:182px;width:508px;height:54px;border-radius:12px;color:#e9ecf5;font:800 26px/54px Inter;padding-left:12px;box-sizing:border-box">📁 video-ku</div>
+          <div class="a" style="left:390px;top:270px;width:126px;height:52px;border-radius:14px;background:#2563ff;border:3px solid #1b1d24;color:#fff;font:800 24px/46px Inter;text-align:center;box-sizing:border-box">Buka</div>
+        </div>
+        <div id="bR" class="a stamp" style="left:860px;top:250px;opacity:0;transform:rotate(-6deg);font-size:40px;line-height:60px;background:#1c1d23">BACA ✓</div>
+        <div id="bW" class="a stamp" style="left:880px;top:340px;opacity:0;transform:rotate(4deg);font-size:40px;line-height:60px;background:#1c1d23">TULIS ✓</div>
+      </div>
+      <svg id="curF" class="a cur" viewBox="0 0 24 24" style="left:0;top:0"><path d="M3 2 L3 20 L8 15.5 L11.5 22 L14.5 20.6 L11 14 L18 14 Z" fill="#fff" stroke="#1b1d24" stroke-width="1.8"/></svg>
+    </div>
+
+    <!-- G: langkah 4, alat gratis -->
+    <div id="stG" class="a" style="left:9100px;top:1050px;width:3500px;height:1300px">
+      <div id="n04" class="a big" style="left:0;top:150px;font-size:260px">04</div>
+      <div id="gr" class="a stamp" style="left:1650px;top:20px;transform:rotate(-6deg);opacity:0;border-color:#1fa35b;color:#1fa35b;font-size:70px;line-height:96px">SEMUA GRATIS</div>
+      <div class="a tool" data-layout-allow-overlap id="tl0" style="left:420px;top:160px"><div class="bk">?</div><div class="fr"><div class="ic" style="background:#3c873a">JS</div><div class="nm">Node.js</div><div class="ds">mesin yang ngejalanin semuanya</div><div class="fg">gratis</div></div></div>
+      <div class="a tool" data-layout-allow-overlap id="tl1" style="left:1040px;top:160px"><div class="bk">?</div><div class="fr"><div class="ic" style="background:#2563ff">&lt;/&gt;</div><div class="nm">HyperFrames</div><div class="ds">animasi video dari HTML</div><div class="fg">gratis</div></div></div>
+      <div class="a tool" data-layout-allow-overlap id="tl2" style="left:1660px;top:160px"><div class="bk">?</div><div class="fr"><div class="ic" style="background:#0b84f3">⚛</div><div class="nm">Remotion</div><div class="ds">animasi video pakai React</div><div class="fg">gratis*</div></div></div>
+      <div class="a tool" data-layout-allow-overlap id="tl3" style="left:2280px;top:160px"><div class="bk">?</div><div class="fr"><div class="ic" style="background:#1b1d24">3D</div><div class="nm">Three.js</div><div class="ds">objek &amp; dunia tiga dimensi</div><div class="fg">gratis</div></div></div>
+      <div class="a tool" data-layout-allow-overlap id="tl4" style="left:2900px;top:160px"><div class="bk">?</div><div class="fr"><div class="ic" style="background:#13a10e">ff</div><div class="nm">FFmpeg</div><div class="ds">potong, gabung, nyatuin suara</div><div class="fg">gratis</div></div></div>
+      <div id="pr6" class="a stk" style="left:1220px;top:950px;width:1300px;height:160px;opacity:0">
+        <div class="a" style="left:40px;top:40px;font:700 54px/80px Inter;white-space:pre"><span id="ty6" style="display:inline-block;overflow:hidden;vertical-align:top;white-space:pre;width:0">pasang semua alatnya</span></div>
+        <div class="a" style="left:1150px;top:42px;width:84px;height:84px;border-radius:50%;background:#ff5a1f;border:4px solid #1b1d24;color:#fff;font:900 44px/76px Inter;text-align:center;box-sizing:border-box">↑</div>
+      </div>
+      <div id="ins6" class="a" style="left:1220px;top:1140px;width:1300px;text-align:center;font:700 36px/50px 'IBM Plex Mono';color:#1fa35b;opacity:0">✓ node ✓ hyperframes ✓ remotion ✓ three ✓ ffmpeg</div>
+    </div>
+
+    <!-- H: langkah 5, satu kalimat -> adegan -> cek frame -->
+    <div id="stH" class="a" style="left:9300px;top:2550px;width:3000px;height:1300px">
+      <div id="n05" class="a big" style="left:0;top:20px;font-size:260px">05</div>
+      <div id="pr7" class="a stk" style="left:500px;top:40px;width:1700px;height:170px">
+        <div class="a" style="left:40px;top:44px;font:700 46px/80px Inter;white-space:pre"><span id="ty7" style="display:inline-block;overflow:hidden;vertical-align:top;white-space:pre;width:0">Bikin video: bagaimana jika kiamat zombie terjadi di minimarket?</span><span id="car7" style="display:inline-block;width:5px;height:58px;background:#ff5a1f;vertical-align:middle;margin-left:4px"></span></div>
+        <div id="snd7" class="a" style="left:1560px;top:42px;width:84px;height:84px;border-radius:50%;background:#ff5a1f;border:4px solid #1b1d24;color:#fff;font:900 44px/76px Inter;text-align:center;box-sizing:border-box">↑</div>
+      </div>
+      <div id="sb7" class="a" style="left:500px;top:350px;width:1800px;height:560px"></div>
+      <div id="bp7" class="a stk drk" style="left:2360px;top:350px;width:420px;height:533px;opacity:0">
+        <div class="a" style="left:28px;top:28px;font:900 30px/1 Inter;color:#ff8a5c">✳ Membangun video</div>
+        <div id="cl7" class="a" style="left:28px;top:90px;font:800 36px/74px Inter"></div>
+      </div>
+      <svg id="mg7" class="a" viewBox="0 0 100 100" style="left:0;top:0;width:200px;height:200px;opacity:0;overflow:visible"><circle cx="40" cy="40" r="28" fill="rgba(255,255,255,.3)" stroke="#1b1d24" stroke-width="8"/><path d="M60 60 L90 90" stroke="#1b1d24" stroke-width="13" stroke-linecap="round"/></svg>
+      <div id="ok7" class="a stamp" style="left:520px;top:960px;opacity:0;border-color:#1fa35b;color:#1fa35b;transform:rotate(-3deg)">5/5 frame dicek ✓</div>
+    </div>
+
+    <!-- I: bonus, 3D + revisi satu adegan -->
+    <div id="stI" class="a" style="left:13200px;top:2700px;width:1200px;height:900px;perspective:1600px">
+      <div id="bon" class="a stamp" style="left:20px;top:0;transform:rotate(-8deg);opacity:0;background:#ff5a1f;color:#fff;border-color:#1b1d24">BONUS</div>
+      <div id="cube" class="a" style="left:290px;top:240px;width:420px;height:420px;transform-style:preserve-3d">
+        <div class="face" style="background-image:url(assets/zimg/f1.jpg);transform:translateZ(210px)"></div>
+        <div class="face" style="background-image:url(assets/zimg/f4.jpg);transform:rotateY(90deg) translateZ(210px)"></div>
+        <div class="face" style="background-image:url(assets/zimg/f8.jpg);transform:rotateY(180deg) translateZ(210px)"></div>
+        <div class="face" style="background-image:url(assets/zimg/f7.jpg);transform:rotateY(-90deg) translateZ(210px)"></div>
+        <div class="face" style="background:#ff5a1f;transform:rotateX(90deg) translateZ(210px)"></div>
+        <div class="face" style="background:#1b1d24;transform:rotateX(-90deg) translateZ(210px)"></div>
+      </div>
+      <div id="s3d" class="a big" style="left:820px;top:560px;font-size:200px;opacity:0">3D</div>
+    </div>
+    <div id="stI2" class="a" style="left:12850px;top:4050px;width:2000px;height:1000px">
+      <div id="sb8" class="a" style="left:0;top:0;width:1800px;height:560px"></div>
+      <svg class="a" viewBox="0 0 400 640" style="left:620px;top:-50px;width:400px;height:640px;overflow:visible"><path id="ring8" d="M40 90 C 10 0, 360 0, 365 180 C 380 400, 370 610, 200 625 C 30 640, 15 450, 25 240 C 30 170, 50 120, 90 80" fill="none" stroke="#ef3b2c" stroke-width="12" stroke-linecap="round"/></svg>
+      <div id="bu8" class="a stk" style="left:420px;top:620px;height:110px;padding:0 40px;border-radius:40px 40px 10px 40px;background:#2563ff;color:#fff;font:800 46px/100px Inter;opacity:0;white-space:nowrap;overflow:visible">adegan 3 kurang serem, zombienya deketin</div>
+      <div id="rd8" class="a stk drk" style="left:420px;top:770px;height:100px;padding:0 36px;border-radius:50px;font:800 40px/92px Inter;opacity:0;white-space:nowrap;overflow:visible"><span class="org">✳</span> Cuma adegan 3 yang diganti ✓</div>
+    </div>
+
+    <!-- J: langkah 6, render + 0 kredit -->
+    <div id="stJ" class="a" style="left:14950px;top:3900px;width:1900px;height:800px">
+      <div id="n06" class="a big" style="left:0;top:160px;font-size:260px">06</div>
+      <div class="a stk drk" style="left:430px;top:40px;width:820px;height:560px">
+        <div class="a" style="left:40px;top:40px;font:900 36px/1 Inter"><span style="color:#3ddc84">●</span> Rendering</div>
+        <div class="a" style="left:40px;top:96px;color:#9aa0b4;font:500 24px/1 'IBM Plex Mono'">1080×1920 · video-ku/renders/final.mp4</div>
+        <div id="pc9" class="a" style="left:40px;top:180px;font:900 170px/1 Inter;letter-spacing:-8px;color:#ff8a5c">0%</div>
+        <div class="a" style="left:40px;top:400px;width:740px;height:34px;border-radius:17px;border:4px solid #4a4c58;box-sizing:border-box;overflow:hidden">
+          <div id="pb9" style="width:100%;height:100%;background:repeating-linear-gradient(-45deg,#ff5a1f 0 18px,#ff7a45 18px 36px);transform-origin:0 50%;transform:scaleX(0)"></div></div>
+        <div id="dn9" class="a" style="left:40px;top:460px;height:70px;padding:0 30px;border-radius:35px;background:#1fa35b;border:4px solid #1b1d24;color:#fff;font:900 34px/62px Inter;opacity:0;white-space:nowrap">✓ final.mp4</div>
+      </div>
+      <div class="a stk" style="left:1330px;top:120px;width:500px;height:420px">
+        <div class="a" style="left:36px;top:36px;font:900 28px/1 Inter;letter-spacing:1px;color:#8a8172">KREDIT TERPAKAI</div>
+        <div class="a" style="left:36px;top:100px;display:flex;gap:16px">
+          <div class="dg9" style="width:126px;height:180px;border-radius:18px;border:4px solid #1b1d24;background:#1b1d24;color:#fff;font:900 130px/172px Inter;text-align:center;box-sizing:border-box">0</div>
+          <div class="dg9" style="width:126px;height:180px;border-radius:18px;border:4px solid #1b1d24;background:#1b1d24;color:#fff;font:900 130px/172px Inter;text-align:center;box-sizing:border-box">0</div>
+          <div class="dg9" style="width:126px;height:180px;border-radius:18px;border:4px solid #1b1d24;background:#1b1d24;color:#fff;font:900 130px/172px Inter;text-align:center;box-sizing:border-box">0</div>
+        </div>
+        <div class="a ser" style="left:36px;top:320px;font-size:46px;color:#ff5a1f">nggak ada yang dibeli</div>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  <!-- HUD -->
+  <div id="hdbg" class="a" style="left:0;top:0;width:1600px;height:230px;z-index:29;pointer-events:none;background:linear-gradient(#ede6da 0%,#ede6da 55%,rgba(237,230,218,0) 100%)"></div>
+  <div id="hA" class="a hd"><span class="w">Semua</span><span class="w">orang</span><span class="w">lagi</span><span class="w">bikin</span><span class="w">video</span><span class="w ser">animasi</span><span class="w">pakai</span><span class="w">Claude</span></div>
+  <div id="hB" class="a hd"><span class="w">tapi</span><span class="w">hampir</span><span class="w">nggak</span><span class="w">ada</span><span class="w">yang</span><span class="w">kasih</span><span class="w">tau</span><span class="w ser" style="position:relative">caranya.<svg class="a" viewBox="0 0 300 110" style="left:-24px;top:-14px;width:290px;height:110px;overflow:visible"><path id="ring1" d="M30 60 C 20 20, 160 4, 250 22 C 310 34, 290 96, 150 100 C 60 104, 18 84, 36 46" fill="none" stroke="#ff5a1f" stroke-width="6" stroke-linecap="round"/></svg></span></div>
+  <div id="hds"></div>
+  <div id="chip" class="a chip" style="opacity:0">LANGKAH <b id="chn">1</b>/6</div>
+
+  <div id="cta" class="a stk" data-layout-allow-overlap style="left:470px;top:250px;width:660px;height:520px;border-radius:34px;z-index:32;opacity:0">
+    <div class="a" style="left:0;top:0;width:660px;height:16px;background:repeating-linear-gradient(90deg,#ff5a1f 0 40px,#1b1d24 40px 80px)"></div>
+    <div class="a" style="left:0;width:660px;top:60px;text-align:center;font:900 46px/1 Inter;letter-spacing:-1.5px">Tutorial video pakai Claude</div>
+    <div class="a ser" style="left:0;width:660px;top:122px;text-align:center;font-size:40px;color:#8a8172">6 langkah · semua gratis</div>
+    <div id="fb" class="a" style="left:130px;top:210px;width:400px;height:104px;border-radius:52px;border:5px solid #1b1d24;background:#ff5a1f;color:#fff;font:900 46px/94px Inter;text-align:center;box-sizing:border-box;box-shadow:7px 7px 0 #1b1d24"><span id="fbt">Follow</span></div>
+    <div id="sv" class="a" style="left:130px;top:350px;width:400px;height:104px;border-radius:52px;border:5px solid #1b1d24;background:#fff;color:#1b1d24;font:900 46px/94px Inter;text-align:center;box-sizing:border-box;box-shadow:7px 7px 0 #1b1d24"><span id="svi">☆</span> Simpan</div>
+    <svg id="curC" class="a cur" viewBox="0 0 24 24" style="left:0;top:0"><path d="M3 2 L3 20 L8 15.5 L11.5 22 L14.5 20.6 L11 14 L18 14 Z" fill="#fff" stroke="#1b1d24" stroke-width="1.8"/></svg>
+  </div>
+
+  <div id="mw" class="a" style="left:20px;top:640px;width:400px;height:300px;z-index:35">
+    <div id="bubR" class="a stk" style="left:310px;top:-30px;height:76px;padding:0 26px;border-radius:38px 38px 38px 8px;font:900 34px/68px Inter;letter-spacing:-0.5px;white-space:nowrap;transform-origin:0% 100%;opacity:0;overflow:visible"><span id="bubRt">halo</span></div>
+    <div id="bubL" class="a stk" style="right:310px;top:-30px;height:76px;padding:0 26px;border-radius:38px 38px 8px 38px;font:900 34px/68px Inter;letter-spacing:-0.5px;white-space:nowrap;transform-origin:100% 100%;opacity:0;overflow:visible"><span id="bubLt">halo</span></div>
+    <div id="mas" class="a" style="left:0;top:0;width:400px;height:300px;transform-origin:50% 100%">
+    <svg viewBox="-2 -4 15 11" width="400" height="293" style="overflow:visible">
+      <ellipse cx="5.5" cy="5.75" rx="4.8" ry=".45" fill="rgba(27,29,36,.28)"/>
+      <g id="mFlip"><g id="mBody">
+        <g id="legA" shape-rendering="crispEdges"><rect x="2.5" y="4" width=".8" height="1.3" fill="#b9573a"/><rect x="3.9" y="4" width=".8" height="1.3" fill="#b9573a"/><rect x="6.3" y="4" width=".8" height="1.3" fill="#b9573a"/><rect x="7.7" y="4" width=".8" height="1.3" fill="#b9573a"/></g>
+        <g id="legB" opacity="0" shape-rendering="crispEdges"><rect x="2.5" y="4" width=".8" height="0.8" fill="#b9573a"/><rect x="3.9" y="4" width=".8" height="1.3" fill="#b9573a"/><rect x="6.3" y="4" width=".8" height="0.8" fill="#b9573a"/><rect x="7.7" y="4" width=".8" height="1.3" fill="#b9573a"/></g>
+        <g id="armL" shape-rendering="crispEdges"><rect x="0.1" y="1.5" width="2" height="1.1" fill="#d97757"/><rect x="0.1" y="2.25" width="2" height=".35" fill="#b9573a"/></g>
+        <g id="armR" shape-rendering="crispEdges"><rect x="8.9" y="1.5" width="2" height="1.1" fill="#d97757"/><rect x="8.9" y="2.25" width="2" height=".35" fill="#b9573a"/></g>
+        <g shape-rendering="crispEdges"><rect x="2" y="0" width="7" height="4.2" fill="#d97757"/><rect x="2" y="0" width="7" height=".45" fill="#ea9070"/><rect x="2" y="3.7" width="7" height=".5" fill="#b9573a"/><rect x="2.4" y=".45" width=".5" height=".5" fill="#ea9070"/></g>
+        <g id="eyes"><g id="eyp">
+          <g id="eN" shape-rendering="crispEdges"><rect x="3.4" y=".95" width=".85" height="1.35" fill="#1b1d24"/><rect x="6.75" y=".95" width=".85" height="1.35" fill="#1b1d24"/></g>
+          <g id="eH" opacity="0"><path d="M3.15 2.05 L3.82 1.25 L4.5 2.05 M6.5 2.05 L7.18 1.25 L7.85 2.05" stroke="#1b1d24" stroke-width=".45" fill="none" stroke-linecap="square"/></g>
+          <g id="eW" opacity="0" shape-rendering="crispEdges"><rect x="3.05" y=".65" width="1.5" height="1.8" fill="#fff"/><rect x="3.45" y="1.05" width=".75" height="1" fill="#1b1d24"/><rect x="6.45" y=".65" width="1.5" height="1.8" fill="#fff"/><rect x="6.85" y="1.05" width=".75" height="1" fill="#1b1d24"/></g>
+          <g id="eC" opacity="0" shape-rendering="crispEdges"><rect x="3.2" y="1.55" width="1.25" height=".38" fill="#1b1d24"/><rect x="6.55" y="1.55" width="1.25" height=".38" fill="#1b1d24"/></g>
+          <g id="eX" opacity="0"><path d="M3.2 1.05 L4.45 2.3 M4.45 1.05 L3.2 2.3 M6.55 1.05 L7.8 2.3 M7.8 1.05 L6.55 2.3" stroke="#1b1d24" stroke-width=".4"/></g>
+          <g id="eS" opacity="0"><path d="M3.82 .7 L4.1 1.4 L4.8 1.45 L4.25 1.9 L4.45 2.6 L3.82 2.2 L3.2 2.6 L3.4 1.9 L2.85 1.45 L3.55 1.4 Z M7.18 .7 L7.46 1.4 L8.16 1.45 L7.61 1.9 L7.81 2.6 L7.18 2.2 L6.56 2.6 L6.76 1.9 L6.21 1.45 L6.91 1.4 Z" fill="#ffd60a" stroke="#1b1d24" stroke-width=".18"/></g>
+          <g id="eL" opacity="0"><path d="M3.82 2.5 L3 1.6 Q2.8 .9 3.4 .9 Q3.75 .9 3.82 1.25 Q3.9 .9 4.25 .9 Q4.85 .9 4.65 1.6 Z M7.18 2.5 L6.36 1.6 Q6.16 .9 6.76 .9 Q7.11 .9 7.18 1.25 Q7.26 .9 7.61 .9 Q8.21 .9 8.01 1.6 Z" fill="#ef3b2c" stroke="#1b1d24" stroke-width=".16"/></g>
+        </g></g>
+        <rect id="mOo" x="5.1" y="2.75" width=".8" height=".75" fill="#1b1d24" opacity="0" shape-rendering="crispEdges"/>
+        <path id="mSm" d="M4.6 2.75 L5.5 3.3 L6.4 2.75" stroke="#1b1d24" stroke-width=".32" fill="none" opacity="0"/>
+        <path id="pSw" d="M9.4 -.9 Q10.1 .3 9.4 .7 Q8.7 .3 9.4 -.9Z" fill="#7cc6ff" stroke="#1b1d24" stroke-width=".15" opacity="0"/>
+        <g id="pHat" opacity="0"><polygon points="3,0.05 5.6,-3.7 8,0.05" fill="#5b3fd6" stroke="#1b1d24" stroke-width=".2"/><rect x="2.4" y="-.35" width="6.2" height=".6" rx=".25" fill="#3d2a99" stroke="#1b1d24" stroke-width=".18"/><path d="M5.2 -2.1 l.25 .55 .6 .05 -.45 .4 .15 .6 -.55 -.32 -.55 .32 .15 -.6 -.45 -.4 .6 -.05z" fill="#ffd60a"/></g>
+        <g id="pMag" opacity="0"><circle cx="12.2" cy=".6" r="1.25" fill="rgba(200,230,255,.55)" stroke="#1b1d24" stroke-width=".35"/><path d="M11.3 1.5 L10.4 2.2" stroke="#1b1d24" stroke-width=".5" stroke-linecap="round"/></g>
+        <g id="pSp" opacity="0" fill="#ffd60a" stroke="#1b1d24" stroke-width=".12"><path d="M-.8 -1 l.25 .65 .65 .25 -.65 .25 -.25 .65 -.25 -.65 -.65 -.25 .65 -.25z"/><path d="M11 -1.8 l.3 .8 .8 .3 -.8 .3 -.3 .8 -.3 -.8 -.8 -.3 .8 -.3z"/><path d="M10.6 3.4 l.2 .5 .5 .2 -.5 .2 -.2 .5 -.2 -.5 -.5 -.2 .5 -.2z"/></g>
+      </g></g>
+    </svg>
+    </div>
+  </div>
+
+  <!-- efek tempo -->
+  <svg id="fxs" class="a" viewBox="0 0 1600 1000" style="left:0;top:0;width:1600px;height:1000px;z-index:28;opacity:0;pointer-events:none"></svg>
+  <div id="fxf" class="a" style="left:0;top:0;width:1600px;height:1000px;background:#fff8ee;opacity:0;z-index:38;pointer-events:none"></div>
+  <div id="hudb" class="a" style="left:0;top:0;width:1600px;height:1000px;z-index:33;pointer-events:none"></div>
+
+  <svg class="a grain" width="1600" height="1000"><filter id="gn"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7"/></filter><rect width="1600" height="1000" filter="url(#gn)"/></svg>
+  </div>
+
+  <script>
+    const q = (s) => document.querySelector(s), qa = (s) => [...document.querySelectorAll(s)];
+    const tl = gsap.timeline({ paused: true });
+    const RT = [[0.0, 0.0], [0.12, 0.07], [0.35, 0.31], [0.69, 0.62], [1, 0.87], [1.35, 1.18], [1.71, 1.49], [2.23, 1.95], [2.57, 2.23], [3.23, 2.87], [3.44, 3.02], [3.86, 3.35], [4.14, 3.63], [4.3, 3.79], [4.53, 4.01], [4.84, 4.29], [5.02, 4.55], [5.56, 5.19], [5.73, 5.54], [5.95, 5.75], [6.32, 6.1], [6.61, 6.38], [8.23, 7.84], [8.71, 8.37], [9.18, 8.83], [9.67, 9.3], [10.12, 9.75], [10.63, 10.27], [11.24, 10.81], [11.89, 11.38], [12.24, 11.69], [12.62, 12.04], [13.34, 12.61], [13.79, 12.89], [14.14, 13.17], [14.43, 13.4], [14.57, 13.51], [15.19, 14.17], [15.64, 14.57], [16.28, 15.16], [16.71, 15.54], [17.17, 15.92], [17.35, 16.07], [17.78, 16.44], [18.36, 16.87], [18.62, 17.13], [18.92, 17.41], [19.15, 17.59], [19.69, 18.13], [20.07, 18.46], [21.52, 19.75], [22.12, 20.25], [22.46, 20.54], [22.81, 20.86], [23.67, 21.52], [24.21, 22.07], [24.67, 22.34], [25.2, 22.88], [25.64, 23.2], [26.08, 23.51], [26.53, 23.89], [27, 24.43], [27.55, 24.92], [28.04, 25.27], [28.32, 25.55], [28.65, 25.83], [28.9, 26.04], [29.32, 26.54], [29.66, 26.67], [30.25, 27.11], [30.73, 27.53], [31.11, 27.86], [31.58, 28.27], [32.05, 28.68], [32.44, 29], [34.07, 30.36], [35.23, 31.24], [35.74, 31.75], [36.88, 32.94], [37.93, 33.93], [38.76, 34.79], [39.8, 35.62], [40.14, 35.95], [40.87, 36.52], [41.24, 36.86], [41.8, 37.27], [42.64, 38.01], [42.84, 38.14], [43.16, 38.48], [43.46, 38.75], [44.2, 39.43], [44.8, 39.82], [45.16, 40.19], [45.61, 40.64], [45.88, 40.92], [46.68, 41.67], [47.5, 42.43], [47.89, 42.78], [48.37, 43.48], [49.11, 44.04], [49.41, 44.32], [50.01, 44.82], [51.04, 45.7], [51.37, 45.9], [51.96, 46.27], [52.55, 46.91], [53.03, 47.17], [53.21, 47.5], [53.7, 47.9], [54.24, 48.24], [54.92, 49.07], [55.22, 49.3], [55.56, 49.54], [57.32, 51.2], [58.31, 52.09], [58.64, 52.34], [58.86, 52.53], [59.31, 52.85], [59.94, 53.54], [60.84, 54.31], [61.49, 55.1], [61.88, 55.53], [62.26, 55.99], [62.95, 56.6], [63.27, 56.83], [63.95, 57.17], [64.17, 57.56], [64.71, 57.98], [64.86, 58.1], [66.12, 58.99], [66.42, 59.31], [66.82, 59.67], [67.16, 59.97], [69.23, 61.49], [69.68, 61.92], [70.32, 62.48], [70.53, 62.69], [71.72, 63.67], [71.94, 63.91], [72.34, 64.27], [72.82, 64.7], [73.17, 65.01], [73.38, 65.19], [73.83, 65.5], [74.21, 65.93], [74.33, 66.04], [75.08, 66.67], [75.2, 66.78], [75.6, 67.09], [75.84, 67.27], [76.56, 67.99], [77.05, 68.34], [77.33, 68.55], [77.53, 68.76], [78.52, 69.59], [78.62, 69.68], [79.05, 70.01], [79.34, 70.23], [79.77, 70.56], [80.16, 70.99], [80.63, 71.29], [80.95, 71.58], [81.31, 72], [81.63, 72.12], [82, 72.52], [82.2, 72.71], [82.47, 73.06], [82.87, 73.34], [83.07, 73.57], [83.34, 73.81], [84.2, 74.64], [84.58, 75.15], [85.33, 75.87], [86.07, 76.36], [86.45, 76.71], [86.62, 76.85], [86.99, 77.27], [87.31, 77.41], [88.06, 77.99], [88.61, 78.53], [88.79, 78.68], [89.22, 79], [89.71, 79.22], [89.92, 79.49], [90.68, 80.11], [90.8, 80.26], [91.34, 80.78], [92.28, 81.43], [92.39, 81.57], [92.77, 81.92], [93.32, 82.41], [93.49, 82.55], [93.83, 82.9], [94.15, 83.11], [94.59, 83.54], [95.05, 84.04], [95.39, 84.25], [95.65, 84.51], [96.36, 84.95], [96.78, 85.31], [97.23, 85.67], [97.77, 86.09], [98.23, 86.45], [98.49, 86.82], [98.85, 87.02], [99.39, 87.46], [99.68, 87.63], [100.8, 88.313]];
+    const M = (t) => { if (t <= RT[0][0]) return t; for (let i = 1; i < RT.length; i++) { const [a0, b0] = RT[i - 1], [a1, b1] = RT[i];
+        if (t <= a1) return b0 + (t - a0) * (b1 - b0) / (a1 - a0); } const [a, b] = RT[RT.length - 1]; return b + (t - a); };
+    const O = 0.6, V = (t) => M(t) + O;   // VO mulai 0,6 dtk; waktu kata lama dipetakan ke VO baru
+    const CX = 900, CY = 580;          // titik layar tempat pusat stasiun ditaruh
+    const camAt = (X, Y, s) => ({ x: CX - X * s, y: CY - Y * s, scale: s });
+    const words = (sel, T) => qa(sel + " .w").forEach((w, i) => tl.fromTo(w, { opacity: 0, y: 60, scale: 1.35, rotation: 7 }, { opacity: 1, y: 0, scale: 1, rotation: 0, duration: 0.17, ease: "back.out(3)" }, V(T[i])));
+    const headOut = (sel, t) => tl.to(sel, { opacity: 0, y: -40, duration: 0.12, ease: "power2.in" }, t);
+    const draw = (sel, t, d) => { const p = q(sel), L = p.getTotalLength();
+      tl.fromTo(p, { attr: { "stroke-dasharray": L, "stroke-dashoffset": L } }, { attr: { "stroke-dashoffset": 0 }, duration: d, ease: "power2.out" }, t); };
+    const slam = (sel, t) => tl.fromTo(sel, { opacity: 0, scale: 2.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "power4.in" }, t);
+    const pop = (sel, t, d = 0.35) => tl.fromTo(sel, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: d, ease: "back.out(2.6)" }, t);
+    const typeW = (sel, t, d) => { const e = q(sel); const W = e.scrollWidth, n = e.textContent.length;
+      tl.fromTo(e, { width: 0 }, { width: W, duration: d, ease: `steps(${n})` }, t); };
+    const step = (n, t) => { tl.set("#chn", { textContent: String(n) }, t); tl.fromTo("#chip", { scale: 1 }, { scale: 1.2, duration: 0.12, yoyo: true, repeat: 1, immediateRender: false }, t); };
+    // judul kinetik: "*kata" = serif oranye; tiap judul hilang saat judul berikutnya mulai
+    const HD = [];
+    const H = (txt, T) => HD.push([txt, T]);
+    // ---- maskot Claude (Clawd piksel) ----
+    const EYES = ["#eN", "#eH", "#eW", "#eC", "#eX", "#eS", "#eL"];
+    const MAP = { "#mSm": ["#eN", "#mSm"], "#mGr": ["#eH", "#mSm"], "#mO": ["#eW", "#mOo"], "#mWv": ["#eN", null] };
+    const eyes = (e, t, mouth = null) => { EYES.forEach((id) => tl.set(id, { opacity: id === e ? 1 : 0 }, t)); ["#mSm", "#mOo"].forEach((id) => tl.set(id, { opacity: id === mouth ? 1 : 0 }, t)); };
+    const face = (m, t, sweat = false) => { const [e, mo] = MAP[m] || [m, null]; eyes(e, t, mo); tl.set("#pSw", { opacity: sweat ? 1 : 0 }, t); };
+    const look = (dx, dy, t) => tl.to("#eyp", { x: dx / 30, y: dy / 30, duration: 0.14, ease: "power2.out" }, t);
+    const blink = (t) => tl.fromTo("#eyes", { scaleY: 1 }, { scaleY: 0.1, duration: 0.06, yoyo: true, repeat: 1, ease: "power1.inOut", immediateRender: false }, t);
+    const hop = (t, h = 60) => { tl.to("#mas", { scaleY: 0.8, scaleX: 1.14, duration: 0.08, ease: "power2.out" }, t);
+      tl.to("#mas", { y: -h, scaleY: 1.12, scaleX: 0.92, duration: 0.18, ease: "power2.out" }, t + 0.08);
+      tl.to("#mas", { y: 0, scaleY: 1, scaleX: 1, duration: 0.24, ease: "bounce.out" }, t + 0.26); };
+    const arm = (side, deg, t, d = 0.16) => tl.to(side === "L" ? "#armL" : "#armR", { rotation: side === "L" ? -deg * 0.0 + deg : deg, duration: d, ease: "back.out(2.4)" }, t);
+    const wave = (side, t, n = 3) => tl.fromTo(side === "L" ? "#armL" : "#armR", { rotation: side === "L" ? 60 : -60 }, { rotation: side === "L" ? 110 : -110, duration: 0.12, yoyo: true, repeat: n * 2 - 1, ease: "sine.inOut", immediateRender: false }, t);
+    const shake = (t, n = 3) => tl.fromTo("#mBody", { x: 0 }, { x: 0.35, duration: 0.06, yoyo: true, repeat: n * 2 - 1, ease: "sine.inOut", immediateRender: false }, t);
+    const react = (t, m, a, lx, ly) => { face(m, t); arm("R", a, t); look(lx, ly, t); };
+    const prop = (id, on, t) => tl.fromTo(id, { opacity: on ? 0 : 1, scale: on ? 0.3 : 1, transformOrigin: "50% 100%" }, { opacity: on ? 1 : 0, scale: on ? 1 : 0.3, duration: 0.2, ease: on ? "back.out(3)" : "power2.in", immediateRender: false }, t);
+    const spin = (t) => tl.fromTo("#mFlip", { rotation: 0 }, { rotation: 360, transformOrigin: "50% 50%", duration: 0.45, ease: "power2.inOut", immediateRender: false }, t);
+    // gelembung bicara: sisi R (kanan maskot) atau L (kiri maskot)
+    const say = (t, txt, d = 1.4, side = "R") => { const b = "#bub" + side; tl.set(b + "t", { textContent: txt }, t);
+      tl.fromTo(b, { opacity: 0, scale: 0.3, rotation: side === "R" ? -8 : 8 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.22, ease: "back.out(3)", immediateRender: false }, t);
+      tl.to(b, { opacity: 0, scale: 0.6, duration: 0.12, ease: "power2.in" }, t + d); };
+    // jalan: geser #mw + kaki bergantian + badan naik turun
+    let masX = 0;
+    const walk = (x, t, d = 0.6) => { const dir = x > masX ? 1 : -1; masX = x;
+      tl.set("#mFlip", { scaleX: dir, transformOrigin: "50% 50%" }, t);
+      tl.to("#mw", { x, duration: d, ease: "power2.inOut" }, t);
+      for (let k = 0; k * 0.09 < d; k++) { tl.set("#legA", { opacity: k % 2 ? 1 : 0 }, t + k * 0.09); tl.set("#legB", { opacity: k % 2 ? 0 : 1 }, t + k * 0.09); }
+      tl.set("#legA", { opacity: 1 }, t + d); tl.set("#legB", { opacity: 0 }, t + d); tl.set("#mFlip", { scaleX: 1 }, t + d + 0.05);
+      tl.fromTo("#mBody", { y: 0 }, { y: -0.25, duration: 0.09, yoyo: true, repeat: Math.max(1, Math.floor(d / 0.09) - 1), ease: "sine.inOut", immediateRender: false }, t); };
+    tl.set("#armL", { transformOrigin: "100% 50%" }, 0); tl.set("#armR", { transformOrigin: "0% 50%" }, 0);
+    tl.set(["#eyes", "#mFlip"], { transformOrigin: "50% 50%" }, 0);
+    tl.fromTo("#mBody", { scaleY: 1, transformOrigin: "50% 100%" }, { scaleY: 1.04, duration: 0.7, ease: "sine.inOut", yoyo: true, repeat: 145 }, 0);
+    [2.6, 9.0, 17.4, 23.0, 29.6, 37.9, 44.6, 52.0, 59.0, 68.0, 76.4, 81.0, 87.6, 93.0, 99.0].forEach((t) => blink(t));
+
+    // ---- efek tempo ----
+    q("#fxs").innerHTML = Array.from({ length: 16 }, (_, i) => { const y = 40 + i * 60 + (i * 37) % 23, x = (i * 211) % 900, w = 300 + (i * 97) % 500;
+      return `<rect x="${x}" y="${y}" width="${w}" height="${4 + (i % 3) * 3}" rx="3" fill="${i % 4 ? "#1b1d24" : "#ff5a1f"}" opacity="${0.18 + (i % 3) * 0.1}"/>`; }).join("");
+    const whip = (t, dir = 1) => { tl.fromTo("#fxs", { opacity: 0, x: -200 * dir }, { opacity: 1, x: 0, duration: 0.12, ease: "power2.out", immediateRender: false }, t);
+      tl.to("#fxs", { opacity: 0, x: 220 * dir, duration: 0.2, ease: "power2.in" }, t + 0.14); };
+    const flash = (t, o = 0.75) => tl.fromTo("#fxf", { opacity: o }, { opacity: 0, duration: 0.22, ease: "power2.out", immediateRender: false }, t);
+    const punch = (t, a = 0.06) => tl.fromTo("#camr", { scale: 1 }, { scale: 1 + a, duration: 0.09, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: false }, t);
+    // burst di koordinat dunia (atau HUD bila hud=true)
+    let nb = 0;
+    const burst = (x, y, t, sz = 1, hud = false) => { const id = "bst" + nb++, R = 150;
+      const lines = Array.from({ length: 12 }, (_, i) => { const a = (i / 12) * Math.PI * 2 + 0.2, r1 = 70, r2 = i % 2 ? 125 : 145;
+        return `<line x1="${R + Math.cos(a) * r1}" y1="${R + Math.sin(a) * r1}" x2="${R + Math.cos(a) * r2}" y2="${R + Math.sin(a) * r2}" stroke="${i % 3 ? "#1b1d24" : "#ff5a1f"}" stroke-width="10" stroke-linecap="round"/>`; }).join("");
+      const sp = [[40, 60], [260, 70], [250, 240], [50, 230]].map(([px, py], i) => `<path transform="translate(${px} ${py}) scale(${i % 2 ? 1.2 : 0.9})" d="M0 -16 L5 -5 L16 0 L5 5 L0 16 L-5 5 L-16 0 L-5 -5Z" fill="#ffd60a" stroke="#1b1d24" stroke-width="3"/>`).join("");
+      (hud ? q("#hudb") : q("#bursts")).insertAdjacentHTML("beforeend", `<svg id="${id}" class="a" viewBox="0 0 300 300" style="left:${x - R * sz}px;top:${y - R * sz}px;width:${300 * sz}px;height:${300 * sz}px;opacity:0;overflow:visible">${lines}${sp}</svg>`);
+      tl.fromTo("#" + id, { opacity: 1, scale: 0.35, rotation: -10 }, { opacity: 0, scale: 1.35, rotation: 10, duration: 0.45, ease: "power2.out", immediateRender: false }, t); };
+
+    let lastX = 800;
+    const cam = (X, Y, s, t, d = 0.42, ease = "expo.inOut", rot = 0) => { if (d <= 0.75 && ease !== "none") { d = 0.42; ease = "expo.inOut"; if (Math.abs(X - lastX) > 300 || d < 0.5) whip(t + 0.05, X >= lastX ? 1 : -1); }
+      else if (ease === "sine.inOut") { d = Math.min(d, 1.4); ease = "power2.out"; }
+      lastX = X; tl.to("#wld", { ...camAt(X, Y, s), duration: d, ease }, t); tl.to("#camr", { rotation: rot, duration: d, ease }, t); };
+    // =================== HOOK: 3 HP berisi video zombie ===================
+    tl.set("#wld", camAt(800, 600, 1.35), 0);
+    cam(800, 640, 0.95, 0.15, 2.6, "power2.out");
+    tl.fromTo(["#pA", "#pB", "#pC"], { y: 260, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, ease: "back.out(1.4)", stagger: 0.1 }, 0.05);
+    tl.to(["#pA", "#pC"], { y: (i) => [-16, 14][i], duration: 1.4, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0.9);
+
+    look(8, -2, 0.9); arm("R", -120, V(1.35)); look(12, -6, V(1.35)); face("#mGr", V(2.23)); arm("R", 0, V(2.9));
+    words("#hA", [0.12, 0.35, 0.69, 1.0, 1.35, 1.71, 2.23, 2.57]);
+    headOut("#hA", V(3.1));
+    words("#hB", [3.23, 3.44, 3.86, 4.14, 4.3, 4.53, 4.84, 5.02]);
+    tl.to(".lock", { opacity: 1, duration: 0.18, stagger: 0.12 }, V(3.5));
+    tl.fromTo(".lk", { scale: 0.2 }, { scale: 1, duration: 0.35, ease: "back.out(3)", stagger: 0.12 }, V(3.5));
+    cam(800, 600, 1.12, V(3.3), 2.2, "sine.inOut", -1.5);
+    face("#mWv", V(3.6), true); look(-6, 4, V(3.6)); shake(V(4.3), 2); arm("L", 40, V(3.7)); arm("R", -40, V(3.7));
+    draw("#ring1", V(5.1), 0.45);
+    headOut("#hB", V(5.48));
+    H("Jadi gw kasih tau *semuanya.", [5.56, 5.73, 5.95, 6.32, 6.61]);
+    face("#mGr", V(5.6)); arm("L", 0, V(5.6)); arm("R", -150, V(5.6)); hop(V(5.7), 70); look(10, -4, V(5.8));
+    cam(2700, 580, 0.92, V(6.4), 0.6);
+
+    // =================== 6 LANGKAH ===================
+    H("Enam langkah, dari nol sampai *video *pertama lo.", [7.56, 7.68, 8.23, 8.6, 8.71, 9.18, 9.67, 10.12]);
+    slam("#six", V(7.5));
+    tl.fromTo("#six2", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.3 }, V(7.75));
+    tl.fromTo("#card", { y: 700, rotation: 14 }, { y: 0, rotation: 3, duration: 0.65, ease: "back.out(1.3)" }, V(7.4));
+    const R = ["Claude Desktop", "Satu folder", "Chat Local", "Alat gratis", "Satu kalimat", "Render"];
+    q("#rows").innerHTML = R.map((r, i) => `<div class="row" style="top:${i * 76}px"><b>0${i + 1}</b>${r}</div>`).join("");
+    tl.fromTo("#rows .row", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.22, ease: "power3.out", stagger: 0.07 }, V(7.9));
+    tl.fromTo("#stp6", { opacity: 0, scale: 2.4, rotation: -30 }, { opacity: 1, scale: 1, rotation: -10, duration: 0.28, ease: "power4.in" }, V(8.6));
+    tl.fromTo("#dotf", { scaleX: 0 }, { scaleX: 1, duration: 1.2, ease: "power2.inOut" }, V(8.5));
+    tl.fromTo("#dotE", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.25 }, V(9.6));
+    cam(2650, 560, 1.0, V(7.9), 2.6, "sine.inOut", 1);
+    react(V(7.6), "#mSm", -60, 14, 0);
+
+    // =================== LANGKAH 1 ===================
+    cam(4380, 520, 0.9, V(10.45), 0.6, "power3.inOut", 0);
+    tl.fromTo("#chip", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, V(10.7));
+    H("Pertama, download Claude *versi *desktop.", [10.63, 11.24, 11.89, 12.24, 12.62]);
+    slam("#n01", V(10.75));
+    tl.fromTo("#dlw", { y: 120, opacity: 0, rotation: 3 }, { y: 0, opacity: 1, rotation: 0, duration: 0.55, ease: "back.out(1.5)" }, V(10.85));
+    tl.fromTo("#arrD", { y: -40 }, { y: 16, duration: 0.3, ease: "power2.in", yoyo: true, repeat: 5 }, V(11.0));
+    const pc = { v: 0 };
+    tl.fromTo(pc, { v: 0 }, { v: 100, duration: 1.7, ease: "power1.inOut", onUpdate: () => { q("#pct").textContent = Math.round(pc.v) + "%"; } }, V(11.24));
+    tl.fromTo("#pbar", { scaleX: 0 }, { scaleX: 1, duration: 1.7, ease: "power1.inOut" }, V(11.24));
+    tl.fromTo("#spk", { rotation: 0 }, { rotation: 180, duration: 1.7, ease: "power1.inOut" }, V(11.24));
+    pop("#okD", V(12.95));
+    cam(4420, 520, 1.06, V(11.1), 2.0, "sine.inOut", -1);
+    react(V(10.7), "#mSm", -40, 14, -4); hop(V(12.95), 40); face("#mGr", V(12.95));
+    H("Jangan pakai yang di *browser.", [13.34, 13.79, 14.14, 14.43, 14.57]);
+    cam(4560, 1520, 0.92, V(13.2), 0.6, "power3.inOut", 1.5);
+    draw("#x1", V(14.4), 0.22); draw("#x2", V(14.6), 0.22);
+    tl.fromTo("#brw", { x: 0 }, { x: 14, duration: 0.05, yoyo: true, repeat: 5, ease: "none", immediateRender: false }, V(14.62));
+    draw("#nArr", V(14.7), 0.3);
+    pop("#nt1", V(14.75));
+    face("#mO", V(13.4), true); look(10, 6, V(13.4)); shake(V(14.4), 3); arm("L", 50, V(14.4)); arm("R", -50, V(14.4));
+
+    // =================== LANGKAH 2: folder ===================
+    step(2, V(15.19));
+    cam(6400, 1460, 0.85, V(15.05), 0.6, "power3.inOut", -1);
+    H("Kedua, bikin satu *folder *kosong di laptop lo.", [15.19, 15.64, 16.01, 16.31, 16.76, 17.2, 17.35, 17.8]);
+    slam("#n02", V(15.3));
+    tl.fromTo("#fnd", { y: 140, opacity: 0, rotation: -3 }, { y: 0, opacity: 1, rotation: 0, duration: 0.55, ease: "back.out(1.5)" }, V(15.35));
+    tl.fromTo("#fd4", { opacity: 0, scale: 0, rotation: -20 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.45, ease: "back.out(2.5)" }, V(16.31));
+    typeW("#fn4", V(16.76), 0.6);
+    arm("L", 0, V(15.2)); react(V(15.25), "#mSm", -70, 14, -2);
+    cam(6530, 1440, 1.08, V(16.3), 1.8, "sine.inOut", 0);
+    H("Semua kode dan video lo nanti *disimpan di situ.", [18.36, 18.62, 18.92, 19.15, 19.57, 19.69, 20.07, 20.68, 20.83]);
+    const F = [["📄", "index.html"], ["📁", "compositions/"], ["📁", "assets/"], ["🎬", "renders/final.mp4"]];
+    q("#files4").innerHTML = F.map(([i, n]) => `<div class="f4" style="font:800 40px/96px Inter;border-bottom:3px dashed #d9d1c3">${i} ${n}</div>`).join("");
+    tl.to("#fd4", { opacity: 0, scale: 1.6, duration: 0.25, ease: "power2.in" }, V(18.2));
+    tl.set("#path4", { textContent: "Dokumen › video-ku" }, V(18.35));
+    tl.set("#files4", { opacity: 1 }, V(18.35));
+    tl.fromTo(".f4", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.25, ease: "back.out(2)", stagger: 0.3 }, V(18.45));
+    tl.to(qa(".f4")[3], { backgroundColor: "#ffe2d3", duration: 0.2 }, V(20.07));
+    react(V(18.4), "#mGr", -110, 12, -6); blink(V(19.5));
+
+    // =================== LANGKAH 3: Claude Code ===================
+    step(3, V(21.52));
+    cam(8300, 1450, 0.78, V(21.35), 0.6, "power3.inOut", 1);
+    H("Ketiga, buka chat *Claude *Code baru,", [21.52, 22.12, 22.46, 22.81, 23.23, 23.67]);
+    slam("#n03", V(21.6));
+    tl.fromTo("#app", { y: 140, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "back.out(1.4)" }, V(21.6));
+    // kursor (koordinat lokal stasiun F: app mulai di x=420)
+    const C = (x, y, t, d = 0.45) => tl.to("#curF", { x, y, duration: d, ease: "power2.inOut" }, t);
+    const clk = (t) => tl.to("#curF", { scale: 0.8, duration: 0.07, yoyo: true, repeat: 1 }, t);
+    tl.set("#curF", { x: 1500, y: 900 }, V(21.5));
+    cam(8050, 1300, 1.3, V(22.0), 0.6);
+    C(560, 120, V(21.9), 0.5); clk(V(22.46)); tl.to("#nb", { backgroundColor: "#ff5a1f", borderColor: "#1b1d24", duration: 0.12 }, V(22.46));
+    react(V(22.3), "#mSm", -50, 14, -4);
+    H("pilih *Local, terus pilih *folder tadi.", [24.21, 24.67, 25.2, 25.64, 26.08, 26.53]);
+    cam(8450, 1560, 1.15, V(23.7), 0.6);
+    C(880, 660, V(23.6), 0.5); clk(V(24.1)); tl.fromTo("#dd", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.2 }, V(24.15));
+    C(900, 520, V(24.3), 0.3); tl.set("#lo", { backgroundColor: "#2563ff" }, V(24.6)); clk(V(24.67));
+    tl.to("#dd", { opacity: 0, duration: 0.15 }, V(24.85));
+    tl.set("#lc", { textContent: "💻 Local ⌄", backgroundColor: "#2563ff", borderColor: "#1b1d24", color: "#fff" }, V(24.85));
+    C(1100, 660, V(25.05), 0.45); clk(V(25.64));
+    tl.fromTo("#dg", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)" }, V(25.7));
+    cam(8500, 1380, 1.12, V(25.5), 0.5);
+    C(1000, 380, V(25.8), 0.3); tl.set("#vk", { backgroundColor: "#2563ff" }, V(26.05)); clk(V(26.08));
+    C(1310, 470, V(26.25), 0.3); clk(V(26.55));
+    tl.to("#dg", { opacity: 0, scale: 0.9, duration: 0.15 }, V(26.65));
+    tl.set("#fo", { textContent: "📁 video-ku", backgroundColor: "#2563ff", borderColor: "#1b1d24", color: "#fff" }, V(26.7));
+    face("#mO", V(24.6)); look(10, 4, V(24.6)); face("#mSm", V(26.1));
+    H("Sekarang Claude bisa *baca dan *nulis file lo.", [27.0, 27.55, 28.04, 28.32, 28.65, 28.9, 29.32, 29.66]);
+    cam(8550, 1400, 1.0, V(26.9), 0.5);
+    tl.set("#log", { opacity: 1 }, V(27.0));
+    tl.fromTo(".lg", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.2, stagger: 0.6 }, V(27.0));
+    tl.fromTo("#bR", { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.24, ease: "power4.in" }, V(28.32));
+    tl.fromTo("#bW", { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.24, ease: "power4.in" }, V(28.9));
+    react(V(28.32), "#mGr", -130, 12, -6); hop(V(28.9), 40);
+    H("Jangan lupa pilih model *Opus *5.5.", [30.25, 30.73, 31.11, 31.58, 32.05, 32.44]);
+    cam(8820, 1700, 1.6, V(30.15), 0.7, "power3.inOut", -1);
+    C(1400, 660, V(30.4), 0.6); clk(V(31.58));
+    tl.set("#mdt", { textContent: "Opus 5.5" }, V(31.7));
+    tl.set("#md", { backgroundColor: "#ff5a1f", borderColor: "#1b1d24", color: "#fff" }, V(31.7));
+    tl.fromTo("#md", { scale: 1 }, { scale: 1.25, duration: 0.16, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, V(32.05));
+    react(V(30.3), "#mSm", -40, 14, 2); face("#mGr", V(32.05));
+
+    // =================== LANGKAH 4: alat gratis ===================
+    step(4, V(33.56));
+    cam(10750, 1480, 0.48, V(33.35), 0.65, "power3.inOut", 0);
+    H("Keempat, alatnya. *Semua *gratis.", [33.56, 34.13, 35.23, 35.68]);
+    slam("#n04", V(33.65));
+    tl.fromTo(".tool", { opacity: 0, y: 200 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.4)", stagger: 0.08 }, V(33.7));
+    tl.fromTo("#gr", { opacity: 0, scale: 2.6, rotation: -20 }, { opacity: 1, scale: 1, rotation: -6, duration: 0.28, ease: "power4.in" }, V(35.68));
+    react(V(33.7), "#mO", -30, 10, -4); face("#mGr", V(35.7)); hop(V(35.7), 50);
+    const TOOL = [[36.35, "*Node.js buat ngejalanin semuanya.", [36.35, 36.65, 37.0, 37.67]],
+      [38.76, "*HyperFrames buat animasi dari HTML.", [38.76, 39.8, 40.14, 40.87, 41.24]],
+      [41.8, "*Remotion kalau lo lebih suka React.", [41.8, 42.27, 42.64, 42.84, 43.16, 43.46]],
+      [44.2, "*Three.js buat objek tiga dimensi.", [44.2, 44.8, 45.16, 45.61, 45.88]],
+      [46.68, "Dan *FFmpeg buat motong, gabungin, sama nyatuin suara.", [46.68, 46.82, 47.5, 47.89, 48.37, 49.11, 49.41, 50.01]]];
+    TOOL.forEach(([t, txt, T], i) => {
+      H(txt, T);
+      const X = 9100 + 420 + i * 620 + 210;
+      cam(X, 1500, 1.02, V(t) - 0.45, 0.5, "power3.inOut", i % 2 ? 1 : -1);
+      tl.to(`#tl${i} .bk`, { rotationY: -180, duration: 0.55, ease: "power3.inOut" }, V(t) - 0.1);
+      tl.to(`#tl${i} .fr`, { rotationY: 0, duration: 0.55, ease: "power3.inOut" }, V(t) - 0.1);
+      tl.fromTo(`#tl${i}`, { y: 0 }, { y: -40, duration: 0.25, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, V(t) - 0.1);
+      react(V(t), i % 2 ? "#mGr" : "#mSm", -60 - i * 15, 14, -3);
+      cam(X + 40, 1490, 1.08, V(t) + 0.1, 1.6, "sine.inOut", 0);
+    });
+    H("Nggak usah install sendiri. Ketik aja: *pasang *semua *alatnya.", [50.92, 51.0, 51.26, 51.72, 52.48, 52.8, 53.04, 53.56, 53.93]);
+    cam(10870, 1750, 0.55, V(50.7), 0.65);
+    tl.fromTo("#pr6", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, V(51.0));
+    typeW("#ty6", V(52.6), 1.3);
+    tl.fromTo("#ins6", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, V(54.2));
+    react(V(51.0), "#mWv", 20, -8, 0); face("#mSm", V(52.5)); arm("R", -40, V(52.5));
+    H("*Claude yang ngurus.", [54.92, 55.22, 55.56]);
+    qa(".tool .fg").forEach((g, i) => tl.to(g, { backgroundColor: "#1fa35b", color: "#fff", duration: 0.1 }, V(54.25) + i * 0.1));
+    react(V(54.92), "#mGr", -150, 12, -6); hop(V(55.0), 60);
+
+    // =================== LANGKAH 5: satu kalimat ===================
+    step(5, V(56.2));
+    cam(10450, 2700, 0.72, V(56.0), 0.65, "power3.inOut", 1);
+    H("Kelima, bagian *serunya.", [56.2, 56.7, 57.32]);
+    slam("#n05", V(56.3));
+    tl.fromTo("#pr7", { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.5)" }, V(56.4));
+    tl.fromTo("#car7", { opacity: 1 }, { opacity: 0, duration: 0.25, repeat: 17, yoyo: true, ease: "steps(1)" }, V(56.5));
+    react(V(56.3), "#mGr", -140, 10, -6); hop(V(57.3), 70);
+    H("Ketik ide video lo dalam *satu *kalimat.", [58.16, 58.48, 58.72, 59.13, 59.29, 59.7, 59.94]);
+    cam(10650, 2650, 0.95, V(58.0), 1.5, "sine.inOut", 0);
+    face("#mSm", V(58.2)); arm("R", -30, V(58.2));
+    H("Misalnya: *kiamat *zombie di minimarket.", [60.92, 63.35, 64.03, 64.79, 64.94]);
+    typeW("#ty7", V(61.5), 4.0);
+    cam(10950, 2650, 0.95, V(61.5), 4.0, "none", 0);
+    tl.to("#snd7", { scale: 0.85, duration: 0.08, yoyo: true, repeat: 1 }, V(65.65));
+    face("#mO", V(63.4)); look(14, -2, V(63.4)); shake(V(64.03), 1);
+    // adegan muncul satu-satu, kamera ikut menyusuri
+    const SH = ["f1", "f2", "f3", "f4", "f7"];
+    q("#sb7").innerHTML = SH.map((f, i) => `<div class="shot sh7" style="left:${i * 360}px;top:0"><img src="assets/zimg/${f}.jpg" alt=""><div class="lb">${i + 1}</div><div class="ok">✓</div></div>`).join("");
+    const sh7 = qa(".sh7");
+    H("Claude nulis tiap *adegan pakai kode,", [66.2, 66.5, 66.9, 67.24, 67.73, 68.15]);
+    [66.2, 67.24, 68.15, 68.72, 69.31].forEach((t, i) => tl.fromTo(sh7[i], { opacity: 0, y: 140, rotation: (i % 2 ? 6 : -6) }, { opacity: 1, y: 0, rotation: 0, duration: 0.45, ease: "back.out(1.7)" }, V(t)));
+    cam(10100, 3150, 0.85, V(65.9), 0.6);
+    cam(10950, 3170, 0.72, V(66.6), 3.6, "sine.inOut", 0);
+    tl.fromTo("#bp7", { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(1.6)" }, V(68.4));
+    const C7 = [["Adegan", 67.24], ["Teks", 69.31], ["Warna", 69.68], ["Kamera", 70.92], ["Cek frame", 73.83]];
+    q("#cl7").innerHTML = C7.map(([c]) => `<div><span class="k7" style="color:#4a4c58">○</span> ${c}</div>`).join("");
+    C7.forEach(([c, t], i) => tl.set(qa("#cl7 .k7")[i], { textContent: "✓", color: "#3ddc84" }, V(t)));
+    H("ngatur teks, *warna, dan gerakan *kamera,", [68.72, 69.31, 69.68, 70.07, 70.31, 70.92]);
+    react(V(66.3), "#mSm", -60, 14, 0); face("#mGr", V(69.68));
+    H("terus *ngecek *sendiri frame per frame sebelum lo lihat.", [71.72, 71.94, 72.34, 72.82, 73.17, 73.38, 73.83, 74.21, 74.33]);
+    cam(10650, 3200, 0.72, V(71.5), 0.6);
+    tl.set("#mg7", { opacity: 1 }, V(71.75));
+    tl.fromTo("#mg7", { x: 560, y: 430 }, { keyframes: { x: [560, 920, 1280, 1640, 2000], y: [430, 450, 430, 450, 430] }, duration: 1.9, ease: "none" }, V(71.75));
+    sh7.forEach((s, i) => tl.fromTo(s.querySelector(".ok"), { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(3)" }, V(72.05) + i * 0.45));
+    tl.to("#mg7", { opacity: 0, duration: 0.2 }, V(73.7));
+    tl.fromTo("#ok7", { opacity: 0, scale: 2.4 }, { opacity: 1, scale: 1, duration: 0.28, ease: "power4.in" }, V(73.83));
+    face("#mO", V(71.8), true); look(12, 2, V(71.8)); face("#mGr", V(73.9)); hop(V(73.9), 50);
+
+    // =================== BONUS: 3D + revisi ===================
+    cam(13700, 3150, 0.9, V(74.85), 0.65, "power3.inOut", -1);
+    H("Mau versi *tiga *dimensi? Bilang aja.", [75.08, 75.21, 75.62, 75.87, 76.56, 77.05]);
+    tl.fromTo("#bon", { opacity: 0, scale: 2.4, rotation: -30 }, { opacity: 1, scale: 1, rotation: -8, duration: 0.28, ease: "power4.in" }, V(75.1));
+    tl.fromTo("#cube", { scale: 0.2, rotationX: -18, rotationY: -60 }, { scale: 1, rotationX: -18, rotationY: 300, duration: 3.4, ease: "power2.out" }, V(75.3));
+    slam("#s3d", V(75.87));
+    cam(13700, 3170, 1.02, V(75.6), 2.6, "sine.inOut", 1);
+    react(V(75.2), "#mO", -120, 12, -4); face("#mGr", V(76.0)); hop(V(76.0), 60);
+    H("Ada adegan yang kurang pas? Bilang kayak ngomong ke *editor,", [78.52, 78.62, 79.05, 79.34, 79.77, 80.16, 80.63, 80.95, 81.31, 81.63]);
+    const S8 = ["f1", "f2", "f3", "f4", "f7"];
+    q("#sb8").innerHTML = S8.map((f, i) => `<div class="shot sh8" style="left:${i * 340}px;top:0"><img src="assets/zimg/${f}.jpg" alt=""><div class="lb">${i + 1}</div></div>`).join("");
+    const sh8 = qa(".sh8");
+    cam(13730, 4420, 0.6, V(78.3), 0.65, "power3.inOut", 0);
+    tl.fromTo(sh8, { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.6)", stagger: 0.06 }, V(78.45));
+    draw("#ring8", V(79.34), 0.5);
+    tl.fromTo("#bu8", { opacity: 0, x: 120, scale: 0.7 }, { opacity: 1, x: 0, scale: 1, duration: 0.4, ease: "back.out(2)" }, V(80.16));
+    cam(13730, 4420, 0.66, V(79.4), 2.6, "sine.inOut", 0);
+    react(V(78.6), "#mWv", 20, 8, 2); face("#mWv", V(78.6), true);
+    H("*cuma bagian itu yang *diganti.", [82.2, 82.47, 82.87, 83.07, 83.34]);
+    tl.to(sh8[2], { scale: 0.85, rotationY: 90, duration: 0.2, ease: "power2.in" }, V(82.2));
+    tl.set(sh8[2].querySelector("img"), { attr: { src: "assets/zimg/f8.jpg" } }, V(82.4));
+    tl.to(sh8[2], { scale: 1.1, rotationY: 0, duration: 0.35, ease: "back.out(2)" }, V(82.4));
+    tl.fromTo("#rd8", { opacity: 0, x: -100 }, { opacity: 1, x: 0, duration: 0.35, ease: "back.out(2)" }, V(82.87));
+    face("#mGr", V(82.45)); hop(V(82.5), 50); arm("R", -140, V(82.5));
+
+    // =================== LANGKAH 6: render ===================
+    step(6, V(84.2));
+    cam(15900, 4230, 0.78, V(84.0), 0.65, "power3.inOut", 1);
+    H("Keenam, *render.", [84.2, 85.07]);
+    slam("#n06", V(84.3));
+    const p9 = { v: 0 };
+    tl.fromTo(p9, { v: 0 }, { v: 100, duration: 1.6, ease: "power1.inOut", onUpdate: () => { q("#pc9").textContent = Math.round(p9.v) + "%"; } }, V(85.07));
+    tl.fromTo("#pb9", { scaleX: 0 }, { scaleX: 1, duration: 1.6, ease: "power1.inOut" }, V(85.07));
+    pop("#dn9", V(86.7));
+    cam(15880, 4230, 0.8, V(85.0), 2.2, "sine.inOut", 0);
+    react(V(84.3), "#mO", -40, 10, -2); face("#mGr", V(86.7)); hop(V(86.75), 40);
+    H("Semuanya jalan di *laptop lo sendiri,", [86.31, 86.67, 86.94, 87.31, 87.38, 87.52]);
+    H("jadi *nggak ada *kredit yang harus dibeli.", [88.07, 88.37, 88.52, 88.74, 89.18, 89.71, 89.92]);
+    cam(16300, 4280, 1.0, V(87.9), 0.6);
+    tl.fromTo(".dg9", { rotationX: 90, opacity: 0 }, { rotationX: 0, opacity: 1, duration: 0.35, ease: "back.out(2)", stagger: 0.12 }, V(88.6));
+    react(V(88.1), "#mGr", -120, 14, -4);
+
+    // =================== PAYOFF: tarik mundur, lihat seluruh alur ===================
+    H("Itu seluruh *alurnya.", [90.68, 90.82, 91.42]);
+    cam(9650, 2600, 0.088, V(90.5), 1.4, "power3.inOut", 0);
+    tl.set("#trail2", { opacity: 1 }, V(90.9));
+    draw("#trail2", V(90.9), 1.4);
+    face("#mO", V(90.7)); look(4, -8, V(90.7)); arm("L", 60, V(90.7)); arm("R", -60, V(90.7));
+    H("Dan semua animasi di layar ini *dibikin dengan *cara *yang *sama.", [92.28, 92.39, 92.77, 93.32, 93.49, 93.83, 94.15, 94.59, 95.05, 95.39, 95.65]);
+    cam(9650, 2600, 0.092, V(92.0), 4.0, "sine.inOut", 0);
+    face("#mGr", V(94.2)); arm("L", 0, V(94.2)); hop(V(95.6), 50);
+
+    // =================== CTA ===================
+    H("*Follow, terus *simpan video ini,", [96.36, 96.79, 97.25, 97.79, 98.25]);
+    tl.to("#wld", { opacity: 0.25, duration: 0.4 }, V(96.1));
+    tl.fromTo("#cta", { opacity: 0, y: 300, rotation: 6 }, { opacity: 1, y: 0, rotation: -2, duration: 0.55, ease: "back.out(1.5)" }, V(95.9));
+    tl.fromTo("#curC", { x: 700, y: 560 }, { x: 330, y: 270, duration: 0.45, ease: "power2.inOut" }, V(96.0));
+    tl.to("#curC", { scale: 0.8, duration: 0.07, yoyo: true, repeat: 1 }, V(96.36));
+    tl.set("#fbt", { textContent: "Following ✓" }, V(96.42)); tl.set("#fb", { backgroundColor: "#1b1d24" }, V(96.42));
+    tl.fromTo("#fb", { scale: 1 }, { scale: 1.1, duration: 0.14, yoyo: true, repeat: 1, immediateRender: false }, V(96.42));
+    tl.to("#curC", { y: 410, duration: 0.35, ease: "power2.inOut" }, V(96.8));
+    tl.to("#curC", { scale: 0.8, duration: 0.07, yoyo: true, repeat: 1 }, V(97.25));
+    tl.set("#svi", { textContent: "★" }, V(97.3)); tl.set("#sv", { backgroundColor: "#ffd60a" }, V(97.3));
+    tl.fromTo("#sv", { scale: 1 }, { scale: 1.1, duration: 0.14, yoyo: true, repeat: 1, immediateRender: false }, V(97.3));
+    react(V(96.4), "#mGr", -150, 14, -6); hop(V(96.5), 60); hop(V(97.4), 60);
+    H("biar lo nggak lupa *caranya.", [98.52, 98.88, 99.06, 99.33, 99.68]);
+
+
+
+    // =================== MESIN TEMPO v5 ===================
+    // stasiun bergoyang pelan & jalur putus-putus berjalan (tidak ada yang diam)
+    ["#stA", "#stC", "#stD", "#stD2", "#stE", "#stF", "#stG", "#stH", "#stI", "#stI2", "#stJ"].forEach((id, k) =>
+      tl.fromTo(id, { y: 0 }, { y: -14, duration: 0.9 + (k % 4) * 0.12, ease: "sine.inOut", yoyo: true, repeat: 110 }, (k % 3) * 0.2));
+    tl.fromTo("#trail", { attr: { "stroke-dashoffset": 0 } }, { attr: { "stroke-dashoffset": -4100 }, duration: 102, ease: "none" }, 0);
+    // punch-zoom di kata kunci
+    [1.71, 2.57, 5.02, 6.61, 7.56, 9.67, 10.75, 12.95, 14.43, 15.3, 16.31, 18.36, 20.07, 21.6, 24.67, 26.08, 28.32, 28.9, 32.05, 33.65, 35.68,
+     36.35, 38.76, 41.8, 44.2, 46.68, 49.41, 53.93, 54.92, 56.3, 57.32, 59.94, 64.03, 66.2, 68.15, 69.68, 70.92, 73.83, 75.87, 77.05, 79.34,
+     81.63, 82.4, 84.3, 85.07, 86.7, 88.74, 89.92, 91.42, 95.65, 96.36, 97.25, 99.68].forEach((t, i) => punch(V(t), i % 3 ? 0.05 : 0.08));
+    // flash di pergantian langkah
+    [10.45, 15.05, 21.35, 33.35, 56.0, 74.85, 84.0, 90.5].forEach((t) => flash(V(t) + 0.2, 0.55));
+    // burst saat objek pop (koordinat dunia)
+    [[2150, 420, 7.5], [3900, 450, 10.75], [4800, 673, 12.95], [4500, 1500, 14.6], [5800, 1380, 15.3], [6640, 1420, 16.31], [7600, 1350, 21.6],
+     [8800, 1340, 28.32], [8820, 1430, 28.9], [8800, 1706, 32.05], [9300, 1300, 33.65], [11050, 1120, 35.68],
+     [9730, 1490, 36.35], [10350, 1490, 38.76], [10970, 1490, 41.8], [11590, 1490, 44.2], [12210, 1490, 46.68], [10970, 2215, 54.92],
+     [9500, 2670, 56.3], [10070, 3550, 73.83], [13700, 3150, 75.4], [14220, 3360, 75.87], [13680, 4316, 82.4], [13570, 4870, 82.87],
+     [15150, 4160, 84.3], [15540, 4435, 86.7], [16530, 4210, 88.6]].forEach(([x, y, t]) => burst(x, y, V(t) + 0.28, 1.4));
+    burst(800, 512, V(96.42), 1, true); burst(800, 652, V(97.3), 1, true);
+    // maskot: topi guru, gelembung bicara, prop, jalan
+    tl.fromTo("#mw", { x: -420 }, { x: 0, duration: 0.45, ease: "back.out(1.4)" }, 0.25);
+    for (let k = 0; k < 5; k++) { tl.set("#legA", { opacity: k % 2 ? 1 : 0 }, 0.25 + k * 0.09); tl.set("#legB", { opacity: k % 2 ? 0 : 1 }, 0.25 + k * 0.09); }
+    tl.set("#legA", { opacity: 1 }, 0.72); tl.set("#legB", { opacity: 0 }, 0.72);
+    wave("R", 0.75, 2); say(0.8, "halo! 👋", 1.0); say(V(1.6), "liat nih 👀", 1.1);
+    face("#mO", V(3.6), true); say(V(3.7), "hah? 🤔", 1.3); eyes("#eX", V(4.6)); eyes("#eW", V(5.0), "#mOo");
+    prop("#pHat", true, V(5.6)); prop("#pSp", true, V(5.6)); say(V(5.75), "gw ajarin! ✨", 1.4); spin(V(5.6)); prop("#pSp", false, V(6.6));
+    say(V(7.9), "cuma 6 langkah", 1.6);
+    say(V(11.3), "download dulu ⬇", 1.6); eyes("#eS", V(12.95)); prop("#pSp", true, V(12.95)); prop("#pSp", false, V(13.3));
+    say(V(13.45), "jangan yang ini! ❌", 1.6); eyes("#eX", V(14.43)); face("#mWv", V(14.43), true);
+    say(V(15.4), "folder kosong 📁", 1.7); face("#mSm", V(15.4));
+    say(V(18.5), "semua masuk sini", 1.8); eyes("#eH", V(18.5), "#mSm");
+    say(V(22.0), "klik ini 👉", 1.3); arm("R", -20, V(22.0));
+    say(V(24.7), "pilih Local!", 1.2); eyes("#eW", V(24.67), "#mOo");
+    say(V(26.1), "folder tadi ✓", 0.9);
+    say(V(27.1), "sekarang bisa…", 1.0); say(V(28.35), "baca + tulis! ✍", 1.5); eyes("#eS", V(28.32)); prop("#pSp", true, V(28.32)); prop("#pSp", false, V(29.5));
+    say(V(30.35), "pilih Opus 5.5 ⭐", 1.9); eyes("#eH", V(32.05), "#mSm");
+    say(V(33.75), "alatnya nih 🧰", 1.4); say(V(35.7), "GRATIS! 🤑", 0.9); eyes("#eS", V(35.68)); prop("#pSp", true, V(35.68)); prop("#pSp", false, V(36.5));
+    say(V(36.6), "buat jalanin", 1.6); say(V(39.0), "animasi HTML 🎬", 2.2); say(V(41.9), "suka React? ⚛", 2.0);
+    say(V(44.3), "3D! 🧊", 2.0); spin(V(44.3)); say(V(46.9), "edit + suara ✂", 2.6);
+    say(V(51.0), "nggak usah ribet", 1.4); eyes("#eC", V(51.0), "#mSm"); say(V(52.6), "ketik aja ⌨", 1.6);
+    say(V(54.95), "beres! ✓", 1.1); eyes("#eH", V(54.92), "#mSm");
+    say(V(56.35), "bagian seru! 🎉", 1.5); eyes("#eS", V(56.3)); prop("#pSp", true, V(56.3)); spin(V(56.4)); prop("#pSp", false, V(57.6));
+    say(V(58.3), "1 kalimat aja ☝", 1.8); eyes("#eN", V(58.3)); arm("L", 70, V(58.3));
+    say(V(61.0), "contohnya… 🧟", 2.0); eyes("#eW", V(63.35), "#mOo"); shake(V(64.03), 2); say(V(63.5), "kiamat zombie! 😱", 1.9); arm("L", 0, V(63.35));
+    walk(1170, V(65.6), 0.6);
+    say(V(66.35), "liat tuh!", 1.2, "L"); eyes("#eH", V(66.3), "#mSm"); arm("R", -20, V(66.3));
+    say(V(68.8), "warna 🎨 kamera 🎥", 2.4, "L");
+    prop("#pMag", true, V(71.75)); eyes("#eW", V(71.75)); say(V(71.8), "dicek satu-satu 🔍", 1.9, "L"); look(-10, 4, V(71.8));
+    prop("#pMag", false, V(73.8)); say(V(73.9), "lolos semua ✓", 1.0, "L"); eyes("#eS", V(73.83)); hop(V(74.0), 50);
+    walk(0, V(74.8), 0.55);
+    say(V(75.4), "3D?! 🤯", 1.4); eyes("#eW", V(75.3), "#mOo"); spin(V(75.9)); eyes("#eS", V(76.0)); say(V(76.9), "bilang aja!", 1.2);
+    say(V(78.6), "hmm… kurang 😕", 1.4); face("#mWv", V(78.6), true); eyes("#eC", V(78.6));
+    say(V(80.2), "tinggal bilang", 1.7); face("#mSm", V(80.2)); eyes("#eN", V(80.2), "#mSm");
+    say(V(82.45), "cuma itu diganti ✓", 1.6); eyes("#eH", V(82.4), "#mSm"); prop("#pSp", true, V(82.4)); prop("#pSp", false, V(83.4));
+    say(V(84.35), "render! 🚀", 1.4); eyes("#eW", V(84.3), "#mOo"); say(V(86.75), "jadi! ✓", 1.0); eyes("#eH", V(86.7), "#mSm");
+    say(V(88.2), "0 kredit 💸", 1.9); eyes("#eL", V(88.2)); hop(V(88.8), 50); prop("#pSp", true, V(88.6)); prop("#pSp", false, V(90.0));
+    say(V(90.75), "woah 😮", 1.3); eyes("#eW", V(90.7), "#mOo");
+    say(V(92.4), "semua dari kode 💻", 2.2); eyes("#eH", V(92.4), "#mSm"); prop("#pSp", true, V(95.6)); prop("#pSp", false, V(96.4));
+    walk(1130, V(95.7), 0.5);
+    say(V(96.4), "👈 follow", 0.85, "L"); say(V(97.3), "👈 simpan ⭐", 1.1, "L"); eyes("#eH", V(96.4), "#mSm");
+    say(V(98.6), "dadah! 👋", 2.2, "L"); wave("R", V(98.5), 4); eyes("#eH", V(98.5), "#mSm");
+
+    // ---- bangun & jadwalkan semua judul HUD ----
+    q("#hds").innerHTML = HD.map(([txt], k) => `<div id="hx${k}" class="a hd">${txt.split(" ").map((w) => w.startsWith("*") ? `<span class="w ser">${w.slice(1)}</span>` : `<span class="w">${w}</span>`).join("")}</div>`).join("");
+    HD.forEach(([txt, T], k) => { words("#hx" + k, T); if (k + 1 < HD.length) headOut("#hx" + k, V(HD[k + 1][1][0]) - 0.12); });
+
+    window.__timelines["tut"] = tl;
+  </script>
+</template>

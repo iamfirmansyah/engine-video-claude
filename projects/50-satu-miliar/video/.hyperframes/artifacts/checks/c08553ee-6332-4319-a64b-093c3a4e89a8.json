@@ -1,0 +1,3565 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 124,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      },
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "THREE.Material: parameter 'raw' has value of undefined.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-start": "0",
+          "data-duration": "53.7"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50971/lib/three/three.module.js",
+        "line": 9329
+      }
+    ]
+  },
+  "layout": {
+    "ok": false,
+    "errorCount": 1,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 12.9,
+        "selector": "div.lapis.hud > div:nth-of-type(7) > div:nth-of-type(2) > span:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 394.81,
+          "top": 211,
+          "right": 457.4,
+          "bottom": 272,
+          "width": 62.59,
+          "height": 61
+        },
+        "containerSelector": "div.lapis.hud > div:nth-of-type(8) > div:nth-of-type(2)",
+        "text": "/7",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply.",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 394.81,
+          "y": 211,
+          "width": 62.59,
+          "height": 61
+        },
+        "firstSeen": 12.9,
+        "lastSeen": 49.5,
+        "occurrences": 12,
+        "heldMs": 1500,
+        "times": [
+          12.9,
+          13.2,
+          13.5,
+          13.8,
+          14.1,
+          14.4,
+          48,
+          48.3,
+          48.6,
+          48.9,
+          49.2,
+          49.5
+        ]
+      },
+      {
+        "code": "canvas_content_at_edge",
+        "severity": "warning",
+        "time": 2.983,
+        "selector": "#gl",
+        "message": "Canvas content touches the frame edge (left).",
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "containerSelector": "#root",
+        "fixHint": "Keep drawn text inside the visible part of the canvas, or mark intentional full-bleed art with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "dataAttributes": {
+          "data-engine": "three.js r170"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "firstSeen": 2.983,
+        "lastSeen": 50.717,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          2.983,
+          14.917,
+          20.883,
+          50.717
+        ]
+      }
+    ],
+    "duration": 53.7,
+    "samples": [
+      2.983,
+      8.95,
+      14.917,
+      20.883,
+      26.85,
+      32.817,
+      38.783,
+      44.75,
+      50.717
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 2,
+    "truncated": false
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.29:1; WCAG AA requires 3:1.",
+        "text": "● 02.02",
+        "fg": "rgb(255,75,75)",
+        "bg": "rgb(55,79,158)",
+        "ratio": 2.29,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(255,123,123)",
+        "large": true,
+        "selector": "div > div:nth-of-type(1) > div:nth-of-type(7) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 54,
+          "y": 150,
+          "width": 400.5,
+          "height": 31
+        },
+        "time": 38.783,
+        "times": [
+          38.783
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      2.983,
+      14.917,
+      26.85,
+      38.783,
+      50.717
+    ],
+    "checked": 29,
+    "passed": 28
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 19,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 18 text elements stay under it for 0.5 s or more, the smallest \"00.00\" at 22 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "00.00",
+        "selector": "div.lapis.hud > div:nth-of-type(12) > div:nth-of-type(1) > em:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 919,
+          "y": 162.5,
+          "width": 81,
+          "height": 29
+        },
+        "time": 0,
+        "times": [
+          0,
+          0,
+          0,
+          11.24,
+          12.738,
+          12.738,
+          12.988,
+          16.61,
+          21.605,
+          26.101,
+          30.222,
+          30.222,
+          31.221,
+          31.72,
+          38.09,
+          39.089,
+          40.088,
+          42.211
+        ],
+        "fontPx": 22,
+        "floorPx": 28,
+        "seconds": 3.622,
+        "elements": [
+          {
+            "selector": "div.lapis.hud > div:nth-of-type(12) > div:nth-of-type(1) > em:nth-of-type(1)",
+            "text": "00.00",
+            "fontPx": 22,
+            "time": 0,
+            "seconds": 3.622
+          },
+          {
+            "selector": "div.lapis.hud > div:nth-of-type(9) > span:nth-of-type(1)",
+            "text": "(gaji Rp4 juta/bulan)",
+            "fontPx": 22,
+            "time": 12.988,
+            "seconds": 1.748
+          },
+          {
+            "selector": "div.lapis.hud > div:nth-of-type(8) > div:nth-of-type(1)",
+            "text": "SALDO",
+            "fontPx": 24,
+            "time": 11.24,
+            "seconds": 1.498
+          },
+          {
+            "selector": "div.lapis.hud > div:nth-of-type(7) > div:nth-of-type(1)",
+            "text": "● 13.10",
+            "fontPx": 24,
+            "time": 12.738,
+            "seconds": 3.872
+          },
+          {
+            "selector": "div.lapis.hud > div:nth-of-type(8) > div:nth-of-type(1)",
+            "text": "SALDO",
+            "fontPx": 24,
+            "time": 12.738,
+            "seconds": 1.998
+          },
+          {
+            "selector": "div.lapis.hud > div:nth-of-type(7) > div:nth-of-type(1)",
+            "text": "● 20.15",
+            "fontPx": 24,
+            "time": 16.61,
+            "seconds": 4.995
+          },
+          {
+            "selector": "div.lapis.hud > div:nth-of-type(7) > div:nth-of-type(1)",
+            "text": "● 19.40",
+            "fontPx": 24,
+            "time": 21.605,
+            "seconds": 4.496
+          },
+          {
+            "selector": "div.lapis.hud > div:nth-of-type(7) > div:nth-of-type(1)",
+            "text": "● 02.00",
+            "fontPx": 24,
+            "time": 26.101,
+            "seconds": 4.121
+          },
+          {
+            "selector": "div.lapis.hud > div:nth-of-type(7) > div:nth-of-type(1)",
+            "text": "● 02.01",
+            "fontPx": 24,
+            "time": 30.222,
+            "seconds": 3.996
+          },
+          {
+            "selector": "div.lapis.hud > div:nth-of-type(7) > div:nth-of-type(1)",
+            "text": "● 02.02",
+            "fontPx": 24,
+            "time": 42.211,
+            "seconds": 7.493
+          },
+          {
+            "selector": "div.lapis.hud > div:nth-of-type(12) > div:nth-of-type(1)",
+            "text": "M-BANKING",
+            "fontPx": 26,
+            "time": 0,
+            "seconds": 3.622
+          },
+          {
+            "selector": "div.lapis.hud > div:nth-of-type(12) > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "Rp",
+            "fontPx": 26,
+            "time": 0,
+            "seconds": 3.622
+          },
+          {
+            "selector": "div.lapis.cap > div:nth-of-type(22) > div:nth-of-type(1)",
+            "text": "IBU",
+            "fontPx": 26,
+            "time": 30.222,
+            "seconds": 0.999
+          },
+          {
+            "selector": "div.lapis.cap > div:nth-of-type(23) > div:nth-of-type(1)",
+            "text": "IBU",
+            "fontPx": 26,
+            "time": 31.221,
+            "seconds": 0.5
+          },
+          {
+            "selector": "div.lapis.cap > div:nth-of-type(24) > div:nth-of-type(1)",
+            "text": "IBU",
+            "fontPx": 26,
+            "time": 31.72,
+            "seconds": 2.498
+          },
+          {
+            "selector": "div.lapis.cap > div:nth-of-type(29) > div:nth-of-type(1)",
+            "text": "IBU",
+            "fontPx": 26,
+            "time": 38.09,
+            "seconds": 0.999
+          },
+          {
+            "selector": "div.lapis.cap > div:nth-of-type(30) > div:nth-of-type(1)",
+            "text": "IBU",
+            "fontPx": 26,
+            "time": 39.089,
+            "seconds": 0.999
+          },
+          {
+            "selector": "div.lapis.cap > div:nth-of-type(31) > div:nth-of-type(1)",
+            "text": "IBU",
+            "fontPx": 26,
+            "time": 40.088,
+            "seconds": 2.123
+          }
+        ]
+      },
+      {
+        "code": "film_silent",
+        "severity": "warning",
+        "message": "This 54 s film has no sound source (no <audio>, no <video> with sound): add a music bed and sounds on the visible actions unless the person asked for silence; see references/sound.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Ada yang transfer satu\" (4 words) is on screen 0.90 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Ada yang transfer satu",
+        "selector": "div.lapis.cap > div:nth-of-type(1) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 272.69,
+          "y": 1288.66,
+          "width": 221.31,
+          "height": 97.34999999999991
+        },
+        "time": 0.203,
+        "words": 4,
+        "seconds": 0.897,
+        "floorSeconds": 1.275
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Syaratnya cuma satu:\" (3 words) is on screen 0.67 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Syaratnya cuma satu:",
+        "selector": "div.lapis.cap > div:nth-of-type(3) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 241.65,
+          "y": 1290.17,
+          "width": 602.75,
+          "height": 95.19000000000005
+        },
+        "time": 3.801,
+        "words": 3,
+        "seconds": 0.671,
+        "floorSeconds": 1.05
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Gelang di kakimu bakal\" (4 words) is on screen 0.83 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Gelang di kakimu bakal",
+        "selector": "div.lapis.cap > div:nth-of-type(6) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 250.15,
+          "y": 1285.49,
+          "width": 454.93000000000006,
+          "height": 101.87999999999988
+        },
+        "time": 7.501,
+        "words": 4,
+        "seconds": 0.835,
+        "floorSeconds": 1.275
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"tahu. Satu langkah lewat\" (4 words) is on screen 0.83 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "tahu. Satu langkah lewat",
+        "selector": "div.lapis.cap > div:nth-of-type(7) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 224.46,
+          "y": 1286.33,
+          "width": 331.64,
+          "height": 100.67000000000007
+        },
+        "time": 8.406,
+        "words": 4,
+        "seconds": 0.835,
+        "floorSeconds": 1.275
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"▲ = GAJI 20 TAHUN (gaji Rp4 juta/bulan)\" (7 words) is on screen 1.66 s (±0.01 s), under its 1.95 s floor: hold it about 0.5 s + 0.3 s a word (2.60 s here) before it leaves or changes; see references/motion.md.",
+        "text": "▲ = GAJI 20 TAHUN (gaji Rp4 juta/bulan)",
+        "selector": "div.lapis.hud > div:nth-of-type(9)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 686,
+          "y": 322,
+          "width": 340,
+          "height": 78
+        },
+        "time": 12.972,
+        "words": 7,
+        "seconds": 1.662,
+        "floorSeconds": 1.95
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"kamu cuma rebahan.\" (3 words) is on screen 0.66 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "kamu cuma rebahan.",
+        "selector": "div.lapis.cap > div:nth-of-type(10) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 203.92,
+          "y": 1284.46,
+          "width": 339.57000000000005,
+          "height": 103.33999999999992
+        },
+        "time": 13.371,
+        "words": 3,
+        "seconds": 0.663,
+        "floorSeconds": 1.05
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Kamu pamer di grup\" (4 words) is on screen 0.87 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Kamu pamer di grup",
+        "selector": "div.lapis.cap > div:nth-of-type(12) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 122.7,
+          "y": 1288.66,
+          "width": 319.89,
+          "height": 97.34999999999991
+        },
+        "time": 16.703,
+        "words": 4,
+        "seconds": 0.867,
+        "floorSeconds": 1.275
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"keluarga: tujuh hari lagi,\" (4 words) is on screen 0.83 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "keluarga: tujuh hari lagi,",
+        "selector": "div.lapis.cap > div:nth-of-type(13) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 224.16,
+          "y": 1284,
+          "width": 638.27,
+          "height": 104
+        },
+        "time": 17.601,
+        "words": 4,
+        "seconds": 0.835,
+        "floorSeconds": 1.275
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Kamu cuma nonton lewat\" (4 words) is on screen 0.87 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Kamu cuma nonton lewat",
+        "selector": "div.lapis.cap > div:nth-of-type(17) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 191.61,
+          "y": 1279.1,
+          "width": 364.67999999999995,
+          "height": 110.99000000000001
+        },
+        "time": 22.604,
+        "words": 4,
+        "seconds": 0.866,
+        "floorSeconds": 1.275
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"jam dua pagi,\" (3 words) is on screen 0.66 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "jam dua pagi,",
+        "selector": "div.lapis.cap > div:nth-of-type(20) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 157.72,
+          "y": 1290.17,
+          "width": 222.72,
+          "height": 95.19000000000005
+        },
+        "time": 26.772,
+        "words": 3,
+        "seconds": 0.663,
+        "floorSeconds": 1.05
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"\"Nak! Ayahmu jatuh di\" (4 words) is on screen 0.87 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "\"Nak! Ayahmu jatuh di",
+        "selector": "div.lapis.cap > div:nth-of-type(22) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 150.27,
+          "y": 1288.66,
+          "width": 309.01,
+          "height": 97.34999999999991
+        },
+        "time": 30.3,
+        "words": 4,
+        "seconds": 0.874,
+        "floorSeconds": 1.275
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Itu benar ibumu.\" (3 words) is on screen 0.66 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Itu benar ibumu.",
+        "selector": "div.lapis.cap > div:nth-of-type(26) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 252.72,
+          "y": 1289.01,
+          "width": 189.12000000000003,
+          "height": 96.84999999999991
+        },
+        "time": 34.773,
+        "words": 3,
+        "seconds": 0.663,
+        "floorSeconds": 1.05
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"\"Ibu tahu soal uangnya,\" (4 words) is on screen 0.87 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "\"Ibu tahu soal uangnya,",
+        "selector": "div.lapis.cap > div:nth-of-type(29) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 83.32,
+          "y": 1270.61,
+          "width": 300.64,
+          "height": 123.1099999999999
+        },
+        "time": 38.206,
+        "words": 4,
+        "seconds": 0.867,
+        "floorSeconds": 1.275
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Nak. Tapi Ayah nggak\" (4 words) is on screen 0.87 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Nak. Tapi Ayah nggak",
+        "selector": "div.lapis.cap > div:nth-of-type(30) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 118.19,
+          "y": 1284.34,
+          "width": 280.81,
+          "height": 103.51999999999998
+        },
+        "time": 39.105,
+        "words": 4,
+        "seconds": 0.866,
+        "floorSeconds": 1.275
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Tanganmu sudah di gagang\" (4 words) is on screen 0.87 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Tanganmu sudah di gagang",
+        "selector": "div.lapis.cap > div:nth-of-type(32) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 243.95,
+          "y": 1288.66,
+          "width": 598.29,
+          "height": 97.34999999999991
+        },
+        "time": 42.406,
+        "words": 4,
+        "seconds": 0.867,
+        "floorSeconds": 1.275
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"pintu. Gelangnya mulai berkedip\" (4 words) is on screen 0.87 s (±0.06 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "pintu. Gelangnya mulai berkedip",
+        "selector": "div.lapis.cap > div:nth-of-type(33) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 364.72,
+          "y": 1288.66,
+          "width": 356.73,
+          "height": 97.34999999999991
+        },
+        "time": 43.335,
+        "words": 4,
+        "seconds": 0.874,
+        "floorSeconds": 1.275
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Empat hari lagi,\" (3 words) is on screen 0.62 s (±0.06 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Empat hari lagi,",
+        "selector": "div.lapis.cap > div:nth-of-type(35) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 63.91,
+          "y": 1285.49,
+          "width": 367.2900000000001,
+          "height": 101.87999999999988
+        },
+        "time": 46.707,
+        "words": 3,
+        "seconds": 0.624,
+        "floorSeconds": 1.05
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 430
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

@@ -1,0 +1,22 @@
+// Ep 50 "Satu Miliar, Tujuh Hari" — naskah dikunci user 2026-12-10 (D-119). N = Janu (narator), I = Ibu (Bunaya).
+// dur = perkiraan sebelum VO; setelah VO ada, isi dur + waktu dari transkrip lalu jalankan sinkron.mjs.
+// Kamera & isi tiap adegan ada di SHOT pada gaya/60-satu-miliar.js (indeks adegan = urutan di sini).
+window.NASKAH = {
+  gaya: "60-satu-miliar",
+  adegan: [
+    { teks: "Ada yang transfer *satu miliar* ke rekeningmu.", dur: 3.6 },
+    { teks: "Syaratnya cuma satu: *tujuh hari*, jangan keluar rumah.", dur: 3.7 },
+    { teks: "Gelang di kakimu bakal tahu. Satu langkah lewat pintu, uangnya *ditarik* lagi.", dur: 5.4, bahaya: true },
+    { teks: "Hari pertama, kamu cuma *rebahan*. Makanan datang sendiri.", dur: 3.8 },
+    { teks: "Kamu pamer di grup keluarga: tujuh hari lagi, *utang Ayah lunas*.", dur: 5.0 },
+    { teks: "Hari kedua, sepupumu nikah. Kamu cuma nonton lewat *video call*.", dur: 4.6 },
+    { teks: "Hari ketiga, *jam dua pagi*, pintumu diketuk.", dur: 3.0, bahaya: true },
+    { teks: "", dur: 1.0, tanpaTeks: true },
+    { teks: "\"Nak! *Ayahmu jatuh* di kamar mandi. Ibu nggak kuat ngangkat!\"", dur: 4.0, label: "IBU", warnaLabel: "#e79abb", bahaya: true },
+    { teks: "Kamu intip. Itu *benar ibumu*. Tanpa sandal, gemetar.", dur: 3.9 },
+    { teks: "\"Ibu tahu soal uangnya, Nak. Tapi Ayah *nggak bisa bangun*.\"", dur: 4.2, label: "IBU", warnaLabel: "#e79abb", bahaya: true },
+    { teks: "Tanganmu sudah di gagang pintu. Gelangnya mulai *berkedip merah*.", dur: 4.2, bahaya: true },
+    { teks: "Empat hari lagi, *satu miliar* itu punyamu.", dur: 3.3 },
+    { teks: "Kamu *keluar*, atau *tetap di dalam*?", dur: 4.0, capY: 1340, ukuran: 78 },
+  ],
+};

@@ -1,0 +1,104 @@
+[
+  {
+    "text": "Ya",
+    "start": 0.05,
+    "end": 0.34,
+    "id": "w0"
+  },
+  {
+    "text": "mana",
+    "start": 0.81,
+    "end": 1.03,
+    "id": "w1"
+  },
+  {
+    "text": "saya",
+    "start": 1.03,
+    "end": 1.72,
+    "id": "w2"
+  },
+  {
+    "text": "tau",
+    "start": 1.72,
+    "end": 2.23,
+    "id": "w3"
+  },
+  {
+    "text": "bu,",
+    "start": 2.23,
+    "end": 2.74,
+    "id": "w4"
+  },
+  {
+    "text": "saya",
+    "start": 2.96,
+    "end": 3.12,
+    "id": "w5"
+  },
+  {
+    "text": "risih",
+    "start": 3.12,
+    "end": 3.55,
+    "id": "w6"
+  },
+  {
+    "text": "apa",
+    "start": 3.55,
+    "end": 3.69,
+    "id": "w7"
+  },
+  {
+    "text": "bu,",
+    "start": 3.8,
+    "end": 4.13,
+    "id": "w8"
+  },
+  {
+    "text": "nanti",
+    "start": 4.19,
+    "end": 4.46,
+    "id": "w9"
+  },
+  {
+    "text": "malam",
+    "start": 4.46,
+    "end": 4.78,
+    "id": "w10"
+  },
+  {
+    "text": "saya",
+    "start": 4.78,
+    "end": 5.05,
+    "id": "w11"
+  },
+  {
+    "text": "jemput",
+    "start": 5.06,
+    "end": 5.45,
+    "id": "w12"
+  },
+  {
+    "text": "dia",
+    "start": 5.45,
+    "end": 5.62,
+    "id": "w13"
+  },
+  {
+    "text": "lagi,",
+    "start": 5.65,
+    "end": 6.2,
+    "id": "w14"
+  },
+  {
+    "text": "jam",
+    "start": 6.35,
+    "end": 6.51,
+    "id": "w15"
+  },
+  {
+    "text": "12.",
+    "start": 6.51,
+    "end": 7.35,
+    "id": "w16"
+  }
+]

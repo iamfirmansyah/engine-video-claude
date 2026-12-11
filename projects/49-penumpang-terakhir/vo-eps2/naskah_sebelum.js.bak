@@ -1,0 +1,35 @@
+// Penumpang Terakhir Ojek Malam · Eps 2 "Jangan Lewat Jembatan" — naskah dikunci user 2026-12-09 (D-118).
+// Satu adegan = satu shot (a.s, nomor = shot list eps2_naskah_v1.md §D; 19 = montase belok 19–21). dur sementara dari
+// tabel naskah; diganti waktu VO asli setelah rekaman masuk.
+// siapa: R = Pak Rahmat, S = Sari (tanpa = narator Deni). *kata* = kata besar di tengah layar.
+window.NASKAH = {
+  gaya: "60-ojek-eps2",
+  adegan: [
+    { s: 1, dur: 2.6, teks: "Penumpang Pak Rahmat cuma minta satu hal:", besar: "JANGAN LEWAT JEMBATAN", atas: "● PESAN PENUMPANG", merah: true, ukuran: 92 },
+    { s: 2, dur: 2.5, teks: "malam ini, jangan lewat jembatan." },
+    { s: 3, dur: 3.1, teks: "Penumpang yang kata warga *nggak pernah ada*.", ukuran: 96 },
+    { s: 4, dur: 2.3, teks: "Habis dengar cerita Bu Imah," },
+    { s: 5, dur: 2.4, teks: "saya kira Pak Rahmat bakal *kapok*." },
+    { s: 6, dur: 3.5, teks: "Ternyata dia malah nunggu sampai *jam dua belas*." },
+    { s: 7, dur: 0.8, teks: "" },
+    { s: 8, dur: 4.3, teks: "Lewat satu detik, perempuan itu sudah duduk di *jok belakang*.", merah: true },
+    { s: 9, dur: 4.3, siapa: "R", teks: "Bu… kata orang warung, Bu Sari sudah meninggal." },
+    { s: 10, dur: 2.2, siapa: "S", teks: "Bapak *lupa lagi*, ya.", merah: true },
+    { s: 11, dur: 1.9, teks: "Sepanjang jalan dia diam." },
+    { s: 12, dur: 2.1, teks: "Di pertigaan sawah, tangannya yang dingin" },
+    { s: 13, dur: 2.2, teks: "memegang bahu Pak Rahmat.", besar: "DINGIN" },
+    { s: 14, dur: 3.0, siapa: "S", teks: "Pak, malam ini jangan lewat jembatan." },
+    { s: 15, dur: 1.6, siapa: "R", teks: "Lho, kenapa, Bu?" },
+    { s: 16, dur: 3.4, siapa: "S", teks: "Dulu… suami saya *meninggal* di sana.", merah: true },
+    { s: 17, dur: 1.0, teks: "" },
+    { s: 18, dur: 2.7, teks: "Pak Rahmat langsung belok, menjauhi jembatan." },
+    { s: 19, dur: 1.9, teks: "*Tiga kali* dia belok." },
+    { s: 22, dur: 4.3, teks: "Tiga kali juga, lampu motornya menyorot pagar *jembatan yang sama*.", merah: true, ukuran: 96 },
+    { s: 23, dur: 3.1, teks: "Lalu di belakangnya, perempuan itu mulai *menangis*." },
+    { s: 24, dur: 2.0, teks: "" },
+    { s: 25, dur: 1.9, teks: "Pak Rahmat melirik *spion*." },
+    { s: 26, dur: 1.0, teks: "" },
+    { s: 27, dur: 2.7, teks: "Tangisnya masih terdengar di belakang telinganya." },
+    { s: 28, dur: 2.8, teks: "Tapi di spion, jok belakangnya *kosong*.", merah: true, ukuran: 150 },
+  ],
+};

@@ -1,0 +1,62 @@
+[
+  {
+    "text": "Bu,",
+    "start": 0.05,
+    "end": 1.1,
+    "id": "w0"
+  },
+  {
+    "text": "kata",
+    "start": 1.16,
+    "end": 1.33,
+    "id": "w1"
+  },
+  {
+    "text": "orang",
+    "start": 1.33,
+    "end": 1.62,
+    "id": "w2"
+  },
+  {
+    "text": "warung,",
+    "start": 1.62,
+    "end": 2,
+    "id": "w3"
+  },
+  {
+    "text": "Busari",
+    "start": 2.19,
+    "end": 2.67,
+    "id": "w4"
+  },
+  {
+    "text": "sudah",
+    "start": 2.7,
+    "end": 3.15,
+    "id": "w5"
+  },
+  {
+    "text": "meninggal.",
+    "start": 3.15,
+    "end": 4.08,
+    "id": "w6"
+  },
+  {
+    "text": "Loh,",
+    "start": 4.29,
+    "end": 4.67,
+    "id": "w7"
+  },
+  {
+    "text": "kenapa",
+    "start": 5.04,
+    "end": 5.34,
+    "id": "w8"
+  },
+  {
+    "text": "Bu?",
+    "start": 5.4,
+    "end": 5.87,
+    "id": "w9"
+  }
+]

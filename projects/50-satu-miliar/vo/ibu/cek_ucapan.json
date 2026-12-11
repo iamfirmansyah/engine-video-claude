@@ -1,0 +1,25 @@
+{
+ "cocok": 80,
+ "beda": [
+  {
+   "naskah": "nak",
+   "terdengar": "naa",
+   "detik": "0.07"
+  },
+  {
+   "naskah": "nggak",
+   "terdengar": "gak",
+   "detik": "3.66"
+  },
+  {
+   "naskah": "nak",
+   "terdengar": "naa",
+   "detik": "7.85"
+  },
+  {
+   "naskah": "nggak",
+   "terdengar": "gak",
+   "detik": "9.14"
+  }
+ ]
+}

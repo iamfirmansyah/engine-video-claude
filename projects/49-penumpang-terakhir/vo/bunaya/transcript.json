@@ -1,0 +1,44 @@
+[
+  {
+    "text": "Pak,",
+    "start": 0.12,
+    "end": 0.41,
+    "id": "w0"
+  },
+  {
+    "text": "rumah",
+    "start": 0.52,
+    "end": 0.71,
+    "id": "w1"
+  },
+  {
+    "text": "itu",
+    "start": 0.71,
+    "end": 1.32,
+    "id": "w2"
+  },
+  {
+    "text": "kosong",
+    "start": 1.32,
+    "end": 1.85,
+    "id": "w3"
+  },
+  {
+    "text": "sejak",
+    "start": 1.96,
+    "end": 2.41,
+    "id": "w4"
+  },
+  {
+    "text": "busari",
+    "start": 2.41,
+    "end": 3.01,
+    "id": "w5"
+  },
+  {
+    "text": "meninggal.",
+    "start": 3.01,
+    "end": 4,
+    "id": "w6"
+  }
+]

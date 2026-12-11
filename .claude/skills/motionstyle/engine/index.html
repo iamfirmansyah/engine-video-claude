@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      /* Semua font disertakan sebagai file: teks dibuat skrip, jadi font bawaan HyperFrames tidak terdeteksi otomatis. */
+      @font-face { font-family: "Inter"; src: url("assets/fonts/Inter.ttf"); font-weight: 100 900; }
+      @font-face { font-family: "Archivo Black"; src: url("assets/fonts/ArchivoBlack.ttf"); }
+      @font-face { font-family: "EB Garamond"; src: url("assets/fonts/EBGaramond.ttf"); font-weight: 400 800; }
+      @font-face { font-family: "EB Garamond"; src: url("assets/fonts/EBGaramond-Italic.ttf"); font-weight: 400 800; font-style: italic; }
+      @font-face { font-family: "JetBrains Mono"; src: url("assets/fonts/JetBrainsMono.ttf"); font-weight: 100 800; }
+      @font-face { font-family: "Oswald"; src: url("assets/fonts/Oswald.ttf"); font-weight: 200 700; }
+      @font-face { font-family: "Baloo 2"; src: url("assets/fonts/Baloo2-800.woff2"); font-weight: 800; }
+      @font-face { font-family: "Fraunces"; src: url("assets/fonts/Fraunces-Italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; }
+      @font-face { font-family: "League Gothic"; src: url("assets/fonts/LeagueGothic.ttf"); }
+      @font-face { font-family: "Playfair Display"; src: url("assets/fonts/PlayfairDisplay.ttf"); font-weight: 400 900; }
+      @font-face { font-family: "Playfair Display"; src: url("assets/fonts/PlayfairDisplay-Italic.ttf"); font-weight: 400 900; font-style: italic; }
+      @font-face { font-family: "Montserrat"; src: url("assets/fonts/Montserrat.ttf"); font-weight: 100 900; }
+      @font-face { font-family: "Space Mono"; src: url("assets/fonts/SpaceMono.ttf"); }
+      @font-face { font-family: "Space Mono"; src: url("assets/fonts/SpaceMono-Bold.ttf"); font-weight: 700; }
+      @font-face { font-family: "Fredoka"; src: url("assets/fonts/Fredoka.ttf"); font-weight: 300 700; }
+      @font-face { font-family: "Caveat"; src: url("assets/fonts/Caveat.ttf"); font-weight: 400 700; }
+      @font-face { font-family: "Gochi Hand"; src: url("assets/fonts/GochiHand.ttf"); }
+      @font-face { font-family: "Patrick Hand"; src: url("assets/fonts/PatrickHand.ttf"); }
+      @font-face { font-family: "VT323"; src: url("assets/fonts/VT323.ttf"); }
+      @font-face { font-family: "Silkscreen"; src: url("assets/fonts/Silkscreen.ttf"); }
+      @font-face { font-family: "Press Start 2P"; src: url("assets/fonts/PressStart2P.ttf"); }
+      @font-face { font-family: "Bangers"; src: url("assets/fonts/Bangers.ttf"); }
+      @font-face { font-family: "Comic Neue"; src: url("assets/fonts/ComicNeue-Bold.ttf"); font-weight: 700; }
+      @font-face { font-family: "Cinzel"; src: url("assets/fonts/Cinzel.ttf"); font-weight: 400 900; }
+      @font-face { font-family: "IM Fell"; src: url("assets/fonts/IMFell.ttf"); }
+      @font-face { font-family: "IM Fell"; src: url("assets/fonts/IMFell-Italic.ttf"); font-style: italic; }
+      @font-face { font-family: "Alfa Slab One"; src: url("assets/fonts/AlfaSlabOne.ttf"); }
+      @font-face { font-family: "Titan One"; src: url("assets/fonts/TitanOne.ttf"); }
+      @font-face { font-family: "Great Vibes"; src: url("assets/fonts/GreatVibes.ttf"); }
+      @font-face { font-family: "Mali"; src: url("assets/fonts/Mali-Bold.ttf"); font-weight: 700; }
+      @font-face { font-family: "Rubik"; src: url("assets/fonts/Rubik.ttf"); font-weight: 300 900; }
+      @font-face { font-family: "Special Elite"; src: url("assets/fonts/SpecialElite.ttf"); }
+      @font-face { font-family: "Permanent Marker"; src: url("assets/fonts/PermanentMarker.ttf"); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { width: 1080px; height: 1920px; position: relative; overflow: hidden; }
+      .lapis { overflow: hidden; }
+      .kt { white-space: pre; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-start="0" data-duration="20.8">
+      <canvas id="gl" width="1080" height="1920" style="position:absolute;inset:0;z-index:5;display:none"></canvas>
+      <!-- VO opsional: <audio id="vo" class="clip" src="assets/vo.mp3" data-start="0" data-duration="20.8" data-track-index="2" data-volume="1"></audio> -->
+    </div>
+    <script src="naskah.js"></script>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+      window.__hf = window.__hf || {};
+      window.__hf.buildReady = window.__hf.buildReady || {};
+      window.__hf.buildReady["motionstyle"] = new Promise((r) => (window.__siap = r));
+      window.__pendingT = 0;
+      window.addEventListener("hf-seek", (e) => (window.__pendingT = e.detail.time));
+    </script>
+    <script type="module">
+      import { boot } from "./lib/core.js";
+      const kit = await import("./gaya/" + window.NASKAH.gaya + ".js");
+      let adegan = {};
+      try { adegan = await import("./adegan.js"); } catch (e) { if (!String(e).includes("adegan.js")) throw e; }
+      await Promise.all([...document.fonts].map((f) => f.load().catch(() => null)));
+      // NASKAH.contoh = true -> putar naskah contoh bawaan kit (uji gaya).
+      const N = window.NASKAH.contoh ? { ...kit.contoh, gaya: window.NASKAH.gaya } : window.NASKAH;
+      await boot({ kit, adegan }, N);
+      window.__timelines["main"].seek(window.__pendingT, false);
+      window.__siap();
+    </script>
+  </body>
+</html>
